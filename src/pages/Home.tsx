@@ -1,5 +1,5 @@
 import {
-  ArrowRight, ArrowUpRight, CalendarPlus, Crown, Hospital as HospitalIcon, MagnifyingGlass, Siren, Stethoscope, Syringe, X,
+  ArrowLeft, ArrowRight, ArrowUpRight, CalendarPlus, Crown, Hospital as HospitalIcon, MagnifyingGlass, Siren, Stethoscope, Syringe, X,
 } from '@phosphor-icons/react'
 import { useMemo, useState, type ReactNode } from 'react'
 import { Link } from '../router'
@@ -7,7 +7,7 @@ import { Reveal } from '../components/ui/reveal'
 import { HeroGallery } from '../components/hero-gallery'
 import { Label, LuxuryFrame, P, Select, TextLink, section, wrap } from '../components/luxury'
 import { useDocTitle } from '../components/chrome'
-import { allDoctors, departments, GROUP_TEL, img, treatments } from '../content'
+import { allDoctors, departments, GROUP_TEL, img, posts, treatments } from '../content'
 import { hospitals } from '../data'
 import { cn } from '../lib/cn'
 
@@ -59,14 +59,33 @@ function ActionTile({ a }: { a: (typeof actions)[number] }) {
   return <Link to={a.to} className={cls}>{body}</Link>
 }
 
+/** One-line news strip at the foot of the hero, stepped through by hand. */
+function HeroTicker() {
+  const [i, setI] = useState(0)
+  const post = posts[i]
+  const step = (d: number) => setI((n) => (n + d + posts.length) % posts.length)
+  const arrow = 'flex h-11 w-9 items-center justify-center text-muted hover:text-ink'
+  return (
+    <div role="group" aria-label="Latest from the health hub" className="relative mx-5 mb-16 flex items-center gap-4 border-t border-line bg-white/95 text-[0.8125rem] text-ink/80 lg:absolute lg:bottom-24 lg:right-6 lg:m-0 lg:max-w-[40rem] lg:border-0 lg:pl-4 max-md:hidden [@media(max-height:520px)]:hidden">
+      <span className="shrink-0 tabular-nums">{post.date.replaceAll('-', '.')}</span>
+      <span className="hidden shrink-0 uppercase tracking-[.08em] sm:block">Health hub</span>
+      <span aria-live="polite" className="min-w-0 flex-1"><Link to={`/health-hub/${post.slug}`} className="block truncate underline underline-offset-4 hover:text-peacock-600">{post.title}</Link></span>
+      <span className="flex shrink-0">
+        <button type="button" onClick={() => step(-1)} aria-label="Previous article" className={arrow}><ArrowLeft size={16} aria-hidden /></button>
+        <button type="button" onClick={() => step(1)} aria-label="Next article" className={arrow}><ArrowRight size={16} aria-hidden /></button>
+      </span>
+    </div>
+  )
+}
+
 function Hero() {
   return (
     <section aria-labelledby="hero-h" className="bg-white">
       <HeroGallery>
-        <div className={cn(wrap, 'pb-20 pt-4 lg:py-10 [@media(max-height:520px)]:pb-14 [@media(max-height:520px)]:pt-3')}>
+        <div className={cn(wrap, 'pb-20 pt-4 md:pb-3 lg:py-10 [@media(max-height:520px)]:pb-14 [@media(max-height:520px)]:pt-3')}>
           <Reveal><Label>Sunrise Group of Hospitals</Label></Reveal>
           <Reveal delay={0.08}>
-            <h1 id="hero-h" className="mt-6 text-[clamp(2rem,3.5vw,3.25rem)] font-normal leading-[1.28] tracking-[-0.02em] text-ink [@media(max-height:520px)]:mt-3 [@media(max-height:520px)]:text-[1.6rem]">
+            <h1 id="hero-h" className="mt-6 text-[clamp(2rem,3.5vw,3.25rem)] font-bold leading-[1.28] tracking-[-0.02em] text-ink [@media(max-height:520px)]:mt-3 [@media(max-height:520px)]:text-[1.6rem]">
               <span className="block">Advancing Healthcare.</span>{' '}
               <span className="block">Transforming Lives.</span>{' '}
               <span className="block lg:max-w-[15em]">Building a Healthier Tomorrow.</span>
@@ -80,6 +99,7 @@ function Hero() {
             </div>
           </Reveal>
         </div>
+        <HeroTicker />
       </HeroGallery>
 
       {/* The five actions: visible in the first screen on desktop and straight after the headline on phones. */}

@@ -9,15 +9,19 @@ import { cn } from '../lib/cn'
  * x, y and w are percentages of the tile area; the words get their own clear space so nothing sits behind them.
  * `clip` names a pair in public/videos (name.mp4 and its still name.jpg), generated with Magnific.
  */
-type Shot = { src?: string; clip?: string; x: number; y: number; w: number; ratio: string; depth: number; soft?: boolean }
+type Shot = { src?: string; clip?: string; x: number; y: number; w: number; ratio: string; depth: number; soft?: boolean; blur?: boolean }
 
+/* Scattered like the reference, weighted to the right and the edges so the large headline stays clear. */
 const wide: Shot[] = [
-  { clip: 'baby-hand', x: 59, y: 7, w: 22, ratio: '4/3', depth: 1 },
-  { clip: 'doctor', x: 85, y: 16, w: 12, ratio: '4/3', depth: 0.6 },
-  { clip: 'garden', x: 58, y: 63, w: 13, ratio: '4/3', depth: 0.7 },
-  { clip: 'terrace', x: 76, y: 52, w: 18, ratio: '3/2', depth: 0.9 },
-  { src: 'imaging', x: 68, y: 86, w: 10, ratio: '3/2', depth: 0.4, soft: true },
-  { src: 'about/about-1', x: 95, y: 66, w: 9, ratio: '3/4', depth: 0.5 },
+  { clip: 'baby-hand', x: 58.5, y: 8, w: 26, ratio: '16/9', depth: 0.7 },
+  { clip: 'doctor', x: 41, y: -6, w: 12.5, ratio: '5/4', depth: 0.45 },
+  { clip: 'corridor', x: 82, y: 42, w: 15, ratio: '16/9', depth: 0.85 },
+  { src: 'centres/womens', x: 60, y: 52, w: 17.5, ratio: '11/7', depth: 0.7 },
+  { clip: 'leaves', x: 18, y: 84, w: 9.5, ratio: '4/3', depth: 0.6 },
+  { src: 'consult', x: 80, y: 66, w: 11, ratio: '3/2', depth: 0.75, blur: true },
+  { clip: 'terrace', x: 87, y: -7, w: 17, ratio: '16/10', depth: 0.55 },
+  { src: 'centres/ivf', x: -2, y: -7, w: 6, ratio: '4/5', depth: 0.3 },
+  { src: 'surgery', x: 42, y: 91, w: 10.5, ratio: '16/10', depth: 0.4 },
 ]
 
 /* Phones and upright tablets: a shorter band of tiles above the words. */
@@ -41,7 +45,7 @@ function Clip({ name, moving, ratio }: { name: string; moving: boolean; ratio: s
     if (moving && visible) v.play().catch(() => {}) // autoplay can be refused (low power mode); the still remains
     else v.pause()
   }, [moving, visible])
-  return <video ref={ref} src={file(`videos/${name}.mp4`)} poster={file(`videos/${name}.jpg`)} muted loop playsInline preload="none" tabIndex={-1} className="w-full rounded-lg object-cover" style={{ aspectRatio: ratio }} />
+  return <video ref={ref} src={file(`videos/${name}.mp4`)} poster={file(`videos/${name}.jpg`)} muted loop playsInline preload="none" tabIndex={-1} className="w-full rounded-xl object-cover" style={{ aspectRatio: ratio }} />
 }
 
 function Photo({ shot, i, px, py, scroll, moving }: { shot: Shot; i: number; px: MotionValue<number>; py: MotionValue<number>; scroll: MotionValue<number>; moving: boolean }) {
@@ -62,7 +66,11 @@ function Photo({ shot, i, px, py, scroll, moving }: { shot: Shot; i: number; px:
         >
           {shot.clip
             ? <Clip name={shot.clip} moving={moving} ratio={shot.ratio} />
-            : <img src={file(`images/${shot.src}.jpg`)} alt="" className="w-full rounded-lg object-cover" style={{ aspectRatio: shot.ratio }} />}
+            : (
+              <div className="overflow-hidden rounded-xl" style={{ aspectRatio: shot.ratio }}>
+                <img src={file(`images/${shot.src}.jpg`)} alt="" className={cn('h-full w-full object-cover', shot.blur && 'scale-125 blur-md brightness-125 saturate-[.8]')} />
+              </div>
+            )}
         </motion.div>
       </motion.div>
     </motion.div>
@@ -101,6 +109,11 @@ export function HeroGallery({ children }: { children: ReactNode }) {
   const px = useSpring(rawX, { stiffness: 70, damping: 18 })
   const py = useSpring(rawY, { stiffness: 70, damping: 18 })
   const { scrollY } = useScroll()
+  const cursorX = useMotionValue(-100)
+  const cursorY = useMotionValue(-100)
+  const dotX = useSpring(cursorX, { stiffness: 320, damping: 30 })
+  const dotY = useSpring(cursorY, { stiffness: 320, damping: 30 })
+  const [hovering, setHovering] = useState(false)
   const moving = !reduce && !paused
   // Words beside the tiles on large screens and on phones turned sideways; otherwise tiles above the words.
   const isWide = useMedia('(min-width: 64rem), (orientation: landscape) and (min-width: 40rem)')
@@ -111,17 +124,21 @@ export function HeroGallery({ children }: { children: ReactNode }) {
     const r = e.currentTarget.getBoundingClientRect()
     rawX.set((e.clientX - r.left) / r.width - 0.5)
     rawY.set((e.clientY - r.top) / r.height - 0.5)
+    cursorX.set(e.clientX - r.left + 14)
+    cursorY.set(e.clientY - r.top + 14)
+    setHovering(true)
   }
 
   const photos = (list: Shot[]) => list.map((s, i) => <Photo key={s.clip ?? s.src} shot={s} i={i} px={px} py={py} scroll={scrollY} moving={moving} />)
 
   return (
-    <div onPointerMove={onMove} onPointerLeave={() => { rawX.set(0); rawY.set(0) }} style={{ minHeight: `calc(100svh - ${headerH}px)` }} className={cn('relative isolate flex w-full flex-col overflow-hidden bg-white', isWide && 'justify-center')}>
+    <div onPointerMove={onMove} onPointerLeave={() => { rawX.set(0); rawY.set(0); setHovering(false) }} style={{ minHeight: `calc(100svh - ${headerH}px)` }} className={cn('relative isolate flex w-full flex-col overflow-hidden bg-white', isWide && 'justify-center')}>
       {/* Only one set is mounted, so a phone never downloads the desktop clips. */}
       {isWide
         ? <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">{photos(isShort ? wide.filter((s) => s.x >= 55) : wide)}</div>
         : <div aria-hidden className="relative min-h-[min(60vw,18rem)] flex-1 overflow-hidden">{photos(narrow)}</div>}
       {children}
+      {hovering && moving && <motion.span aria-hidden style={{ x: dotX, y: dotY }} className="pointer-events-none absolute left-0 top-0 h-2 w-2 rounded-full bg-ink/70" />}
       {!reduce && (
         <button type="button" onClick={() => setPaused((p) => !p)} aria-label={paused ? 'Play animation' : 'Pause animation'} className={cn('absolute flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/90 text-ink hover:bg-mist', isWide && !isShort ? 'bottom-16 left-3 lg:bottom-4 lg:left-4' : 'right-3 top-3')}>
           {paused ? <Play size={16} weight="fill" aria-hidden /> : <Pause size={16} weight="fill" aria-hidden />}
