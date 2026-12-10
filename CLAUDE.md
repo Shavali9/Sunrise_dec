@@ -47,4 +47,4 @@ White canvas, hairline rules, ink + teal, gold (`chrome`) only as a thin accent,
 ## Home hero
 `src/components/hero-gallery.tsx`: photos drifting on white around the headline (reference: mstage-group.jp). Positions are percentages; keep them clear of the text column. Pause button and reduced-motion support must stay.
 Hero clips live in `public/videos` (Magnific, Seedance 2.0 Mini, 480p, compressed with `avconvert -p Preset640x480`). They are AI-generated: replace with real, consented footage before launch.
-Hero layout now mirrors the reference tile for tile (positions measured from a 2000x1007 screen). The hero text (label, large three-line headline, tagline, two links) is the client's preferred version: keep it, and move tiles rather than the text. The ticker shows the sample health articles in `content.ts`.
+Hero layout now mirrors the reference tile for tile (positions measured from a 2000x1007 screen). The hero text (label, large three-line headline, tagline, two links) is the client's preferred version: keep it, and move tiles rather than the text. The news strip was removed at the client's request.
