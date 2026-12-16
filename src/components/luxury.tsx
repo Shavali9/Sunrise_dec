@@ -1,5 +1,7 @@
+import { t } from '../i18n'
+import { LanguageSwitch } from './language-switch'
 import { CalendarPlus, CaretDown, Crown, List, Phone, Siren, UserCircle, WhatsappLogo } from '@phosphor-icons/react'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { Link } from '../router'
 import { Logo } from './ui/logo'
 import { SiteFooter } from './chrome'
@@ -55,16 +57,12 @@ function UtilityBar() {
   return (
     <div className="hidden border-b border-line bg-white text-[0.8125rem] font-bold text-ink lg:block">
       <div className={cn(wrap, 'flex h-10 items-center justify-between')}>
-        <a href={`tel:${GROUP_TEL}`} className="inline-flex items-center gap-2 text-alert hover:underline"><Siren size={16} weight="bold" aria-hidden /> Emergency 24×7 · {GROUP_PHONE}</a>
+        <a href={`tel:${GROUP_TEL}`} className="inline-flex items-center gap-2 text-alert hover:underline"><Siren size={16} weight="bold" aria-hidden /> {t('Emergency 24×7')} · {GROUP_PHONE}</a>
         <div className="flex items-center gap-6">
-          <span className="flex items-center gap-3" role="group" aria-label="Language">
-            <button aria-pressed="true" className="text-ink">EN</button>
-            <button className="text-muted hover:text-ink" lang="ml">മലയാളം</button>
-            <button className="text-muted hover:text-ink" lang="ar">العربية</button>
-          </span>
-          <a href={GROUP_WA} className="inline-flex items-center gap-1.5 hover:text-peacock-600"><WhatsappLogo size={16} weight="bold" aria-hidden /> WhatsApp</a>
-          <Link to="/feedback" className="hover:text-peacock-600">Feedback &amp; grievance</Link>
-          <Link to="/patient-login" className="inline-flex items-center gap-1.5 hover:text-peacock-600"><UserCircle size={16} weight="bold" aria-hidden /> Patient login</Link>
+          <LanguageSwitch />
+          <a href={GROUP_WA} className="inline-flex items-center gap-1.5 hover:text-peacock-600"><WhatsappLogo size={16} weight="bold" aria-hidden /> {t('WhatsApp')}</a>
+          <Link to="/feedback" className="hover:text-peacock-600">{t('Feedback & grievance')}</Link>
+          <Link to="/patient-login" className="inline-flex items-center gap-1.5 hover:text-peacock-600"><UserCircle size={16} weight="bold" aria-hidden /> {t('Patient login')}</Link>
         </div>
       </div>
     </div>
@@ -73,20 +71,23 @@ function UtilityBar() {
 
 export function Header() {
   const [open, setOpen] = useState(false)
+  // Stable, so re-rendering on a language change does not reset the open menu's focus.
+  const close = useCallback(() => setOpen(false), [])
   return (
     <header className="sticky top-0 z-[70] border-b border-line bg-white/95 backdrop-blur-sm">
       <UtilityBar />
-      <div className={cn(wrap, 'flex flex-wrap items-center gap-x-10 xl:h-[4.75rem] xl:flex-nowrap')}>
-        <Link to="/" aria-label="Sunrise Group of Hospitals, home" className="shrink-0 py-4 xl:py-0"><Logo className="h-11" /></Link>
-        <MegaNav className="order-last hidden w-full border-t border-line md:block xl:order-none xl:w-auto xl:border-0 [@media(max-height:520px)]:!hidden" />
+      <div className={cn(wrap, 'header-row flex flex-wrap items-center gap-x-10 xl:h-[4.75rem] xl:flex-nowrap')}>
+        <Link to="/" aria-label={t('Sunrise Group of Hospitals, home')} className="shrink-0 py-4 xl:py-0"><Logo className="h-11" /></Link>
+        <MegaNav className="header-nav order-last hidden w-full border-t border-line md:block xl:order-none xl:w-auto xl:border-0 [@media(max-height:520px)]:!hidden" />
         <div className="ml-auto flex items-center gap-3 py-3 xl:py-0">
+          <LanguageSwitch className="hidden text-[0.8125rem] font-bold md:flex lg:hidden [@media(max-height:520px)]:!hidden" />
           <Link to="/book" className="hidden h-12 items-center gap-2 whitespace-nowrap rounded-full bg-sun px-6 font-bold text-ink transition hover:bg-sun-300 sm:inline-flex">
-            <CalendarPlus size={18} weight="bold" aria-hidden /> Book Appointment
+            <CalendarPlus size={18} weight="bold" aria-hidden /> {t('Book Appointment')}
           </Link>
-          <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" aria-haspopup="dialog" className="flex h-12 w-12 items-center justify-center rounded-full hover:bg-mist md:hidden [@media(max-height:520px)]:!flex"><List size={24} weight="bold" /></button>
+          <button type="button" onClick={() => setOpen(true)} aria-label={t('Open menu')} aria-haspopup="dialog" className="flex h-12 w-12 items-center justify-center rounded-full hover:bg-mist md:hidden [@media(max-height:520px)]:!flex"><List size={24} weight="bold" /></button>
         </div>
       </div>
-      <MobileDrawer open={open} onClose={() => setOpen(false)} />
+      <MobileDrawer open={open} onClose={close} />
     </header>
   )
 }
@@ -103,21 +104,21 @@ export function ActionDock() {
   const item = 'inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap px-5 text-[0.875rem] font-bold'
   return (
     <>
-      <div role="region" aria-label="Quick actions" className="fixed inset-x-0 bottom-0 z-[60] grid grid-cols-3 border-t border-line bg-white shadow-[0_-0.5rem_1.5rem_-0.75rem_rgba(6,42,51,.18)] lg:hidden">
-        <Link to="/book" className={cn(item, 'bg-sun text-ink')}><CalendarPlus size={18} weight="bold" aria-hidden /> Book</Link>
-        <Link to="/select" className={cn(item, 'text-ink')}><Crown size={18} weight="bold" aria-hidden /> Select</Link>
-        <a href={`tel:${GROUP_TEL}`} className={cn(item, 'text-ink')}><Phone size={18} weight="bold" aria-hidden /> Call</a>
+      <div role="region" aria-label={t('Quick actions')} className="fixed inset-x-0 bottom-0 z-[60] grid grid-cols-3 border-t border-line bg-white shadow-[0_-0.5rem_1.5rem_-0.75rem_rgba(6,42,51,.18)] lg:hidden">
+        <Link to="/book" className={cn(item, 'bg-sun text-ink')}><CalendarPlus size={18} weight="bold" aria-hidden /> {t('Book')}</Link>
+        <Link to="/select" className={cn(item, 'text-ink')}><Crown size={18} weight="bold" aria-hidden /> {t('Select')}</Link>
+        <a href={`tel:${GROUP_TEL}`} className={cn(item, 'text-ink')}><Phone size={18} weight="bold" aria-hidden /> {t('Call')}</a>
       </div>
 
-      <div role="region" aria-label="Quick actions" className="fixed bottom-6 right-6 z-[60] hidden lg:block">
+      <div role="region" aria-label={t('Quick actions')} className="fixed bottom-6 right-6 z-[60] hidden lg:block">
         {min ? (
-          <button onClick={() => setMin(false)} aria-label="Show quick actions" className="flex h-14 w-14 items-center justify-center rounded-full bg-ink text-white shadow-[0_0.75rem_2rem_-0.5rem_rgba(6,42,51,.5)] hover:bg-ink-2"><CalendarPlus size={22} weight="bold" aria-hidden /></button>
+          <button onClick={() => setMin(false)} aria-label={t('Show quick actions')} className="flex h-14 w-14 items-center justify-center rounded-full bg-ink text-white shadow-[0_0.75rem_2rem_-0.5rem_rgba(6,42,51,.5)] hover:bg-ink-2"><CalendarPlus size={22} weight="bold" aria-hidden /></button>
         ) : (
           <div className="flex items-stretch overflow-hidden rounded-full border border-line bg-white shadow-[0_0.75rem_2rem_-0.625rem_rgba(6,42,51,.35)]">
-            <Link to="/book" className={cn(item, 'bg-sun text-ink hover:bg-sun-300')}><CalendarPlus size={18} weight="bold" aria-hidden /> Book Appointment</Link>
-            <Link to="/select" className={cn(item, 'border-l border-line text-ink hover:bg-mist')}><Crown size={18} weight="bold" aria-hidden className="text-chrome" /> Sunrise Select</Link>
-            <a href={`tel:${GROUP_TEL}`} className={cn(item, 'border-l border-line text-ink hover:bg-mist')}><Phone size={18} weight="bold" aria-hidden /> Call</a>
-            <button onClick={() => setMin(true)} aria-label="Minimise quick actions" className="flex w-11 items-center justify-center border-l border-line text-muted hover:bg-mist hover:text-ink"><CaretDown size={16} weight="bold" aria-hidden /></button>
+            <Link to="/book" className={cn(item, 'bg-sun text-ink hover:bg-sun-300')}><CalendarPlus size={18} weight="bold" aria-hidden /> {t('Book Appointment')}</Link>
+            <Link to="/select" className={cn(item, 'border-l border-line text-ink hover:bg-mist')}><Crown size={18} weight="bold" aria-hidden className="text-chrome" /> {t('Sunrise Select')}</Link>
+            <a href={`tel:${GROUP_TEL}`} className={cn(item, 'border-l border-line text-ink hover:bg-mist')}><Phone size={18} weight="bold" aria-hidden /> {t('Call')}</a>
+            <button onClick={() => setMin(true)} aria-label={t('Minimise quick actions')} className="flex w-11 items-center justify-center border-l border-line text-muted hover:bg-mist hover:text-ink"><CaretDown size={16} weight="bold" aria-hidden /></button>
           </div>
         )}
       </div>
@@ -127,16 +128,19 @@ export function ActionDock() {
 
 
 export type Opt = string | { value: string; label: string }
+// The "nothing chosen" wording for each filter; "All hospital / location" is not English.
+const anyLabel: Record<string, string> = { Speciality: 'All specialities', Subspeciality: 'All subspecialities', 'Hospital / location': 'All hospitals', 'Treatment or procedure': 'All treatments', 'Language spoken': 'All languages' }
+
 /** Labelled native select. Options are plain strings or {value,label}. */
 export function Select({ id, label, value, onChange, options, disabled, hint, any, error }: { id: string; label: string; value: string; onChange: (v: string) => void; options: Opt[]; disabled?: boolean; hint?: string; any?: string; error?: string }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-2 block text-[0.75rem] font-bold uppercase tracking-[.16em] text-muted">{label}</label>
+      <label htmlFor={id} className="mb-2 block text-[0.75rem] font-bold uppercase tracking-[.16em] text-muted">{t(label)}</label>
       <select id={id} value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)} aria-invalid={!!error} aria-describedby={error ? `${id}-err` : hint ? `${id}-hint` : undefined} className="h-12 w-full rounded-none border border-line bg-white px-4 text-[0.9375rem] font-semibold text-ink focus:border-peacock-600 disabled:bg-mist disabled:text-muted">
-        <option value="">{any ?? (disabled ? 'Any' : `All ${label.toLowerCase()}`)}</option>
+        <option value="">{any ?? (disabled ? t('Any') : t(anyLabel[label] ?? 'All'))}</option>
         {options.map((o) => typeof o === 'string' ? <option key={o}>{o}</option> : <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
-      {hint && !error && <p id={`${id}-hint`} className="mt-1.5 text-[0.75rem] text-muted">{hint}</p>}
+      {hint && !error && <p id={`${id}-hint`} className="mt-1.5 text-[0.75rem] text-muted">{t(hint)}</p>}
       {error && <p id={`${id}-err`} role="alert" className="mt-1.5 text-[0.8125rem] font-bold text-alert">{error}</p>}
     </div>
   )
@@ -147,7 +151,7 @@ export function LuxuryFrame({ children }: { children: ReactNode }) {
   useEffect(() => { window.scrollTo(0, 0) }, [])
   return (
     <>
-      <a href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }} className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-white focus:p-3 focus:font-bold">Skip to content</a>
+      <a href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }} className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-white focus:p-3 focus:font-bold">{t('Skip to content')}</a>
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">{children}</main>
       <SiteFooter />

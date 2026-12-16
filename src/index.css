@@ -79,3 +79,30 @@ select {
   background-size: 1rem;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='none' stroke='%23062A33' stroke-width='28' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M40 96l88 88 88-88'/%3E%3C/svg%3E");
 }
+
+/* The open list, drawn by the page instead of the operating system, so it sits under its field and keeps the site's type size.
+   Browsers without customizable select (base-select) keep their own picker. */
+@supports (appearance: base-select) {
+  select, select::picker(select) { appearance: base-select; }
+  select { display: flex; align-items: center; white-space: nowrap; overflow: hidden; }
+  select::picker-icon { display: none; }
+  select::picker(select) {
+    width: anchor-size(width);
+    max-height: min(20rem, 45dvh);
+    overflow-y: auto;
+    margin-block: .25rem;
+    padding: .25rem 0;
+    border: 1px solid var(--color-line);
+    background: white;
+    box-shadow: 0 1rem 2rem -.75rem rgba(6, 42, 51, .25);
+  }
+  select option { min-height: 2.75rem; flex-shrink: 0; padding: .5rem 1rem; white-space: normal; font-size: .9375rem; line-height: 1.35; color: var(--color-ink); }
+  select option::checkmark { order: 1; margin-inline-start: auto; color: var(--color-peacock-600); }
+  select option:hover, select option:focus-visible { background: var(--color-mist); outline: none; }
+  select option:checked { background: var(--color-peacock-100); }
+}
+
+/* Malayalam menu labels are too wide to share the logo row, so the menu keeps its own row at every width. */
+html[lang="ml"] .header-row { flex-wrap: wrap; height: auto; }
+html[lang="ml"] .header-nav { order: 9999; width: 100%; border-top: 1px solid var(--color-line); }
+html[lang="ml"] .header-nav nav { flex-wrap: wrap; justify-content: flex-start; column-gap: 1.5rem; }

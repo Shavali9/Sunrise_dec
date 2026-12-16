@@ -7,6 +7,7 @@ import { LuxuryFeedback, LuxurySelect } from './pages/SelectFeedback'
 import { LuxuryFrame, Label, P, TextLink, wrap } from './components/luxury'
 import { useDocTitle } from './components/chrome'
 import { usePath } from './router'
+import { useLang } from './i18n'
 
 /** Pages not yet designed in the new direction land here instead of a dead link. */
 function NotBuilt({ path }: { path: string }) {
@@ -24,6 +25,7 @@ function NotBuilt({ path }: { path: string }) {
 }
 
 export default function App() {
+  useLang() // re-renders the whole page when the language changes
   const path = usePath()
   if (path.startsWith('/doctors/')) return <LuxuryDoctorProfile slug={path.slice('/doctors/'.length)} />
   switch (path) {

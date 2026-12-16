@@ -1,3 +1,4 @@
+import { t } from '../i18n'
 import { Pause, Play } from '@phosphor-icons/react'
 import { motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type PointerEvent, type ReactNode } from 'react'
@@ -140,7 +141,7 @@ export function HeroGallery({ children }: { children: ReactNode }) {
       {children}
       {hovering && moving && <motion.span aria-hidden style={{ x: dotX, y: dotY }} className="pointer-events-none absolute left-0 top-0 h-2 w-2 rounded-full bg-ink/70" />}
       {!reduce && (
-        <button type="button" onClick={() => setPaused((p) => !p)} aria-label={paused ? 'Play animation' : 'Pause animation'} className={cn('absolute flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/90 text-ink hover:bg-mist', isWide && !isShort ? 'bottom-16 left-3 lg:bottom-4 lg:left-4' : 'right-3 top-3')}>
+        <button type="button" onClick={() => setPaused((p) => !p)} aria-label={t(paused ? 'Play animation' : 'Pause animation')} className={cn('absolute flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/90 text-ink hover:bg-mist', isWide && !isShort ? 'bottom-16 left-3 lg:bottom-4 lg:left-4' : 'right-3 top-3')}>
           {paused ? <Play size={16} weight="fill" aria-hidden /> : <Pause size={16} weight="fill" aria-hidden />}
         </button>
       )}
