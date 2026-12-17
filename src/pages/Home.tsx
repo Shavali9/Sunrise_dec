@@ -6,6 +6,7 @@ import { useMemo, useState, type ReactNode } from 'react'
 import { Link } from '../router'
 import { Reveal } from '../components/ui/reveal'
 import { KochiHero } from '../components/kochi-hero'
+import { HeroGallery } from '../components/hero-gallery'
 import { Label, LuxuryFrame, P, Select, TextLink, section, wrap } from '../components/luxury'
 import { useDocTitle } from '../components/chrome'
 import { allDoctors, departments, GROUP_TEL, img, treatments } from '../content'
@@ -60,6 +61,56 @@ function ActionTile({ a }: { a: (typeof actions)[number] }) {
   return <Link to={a.to} className={cls}>{body}</Link>
 }
 
+function HeroActions() {
+  return (
+    <>
+      {/* The five actions: visible in the first screen on desktop and straight after the headline on phones. */}
+      <nav aria-label={t('Primary actions')} className="border-y border-line bg-white">
+        <ul className={cn(wrap, 'grid divide-line sm:grid-cols-2 sm:divide-x lg:grid-cols-5 [&>li]:border-line max-sm:[&>li:not(:first-child)]:border-t sm:[&>li:nth-child(n+3)]:border-t lg:[&>li:nth-child(n+3)]:border-t-0 sm:[&>li:last-child]:col-span-2 lg:[&>li:last-child]:col-span-1')}>
+          {actions.map((a) => <li key={a.label}><ActionTile a={a} /></li>)}
+        </ul>
+      </nav>
+
+      <div className={cn(wrap, 'grid gap-6 py-16 md:py-24 lg:grid-cols-[1fr_1.2fr] lg:gap-16')}>
+        <Reveal>
+          <p className="max-w-[26ch] text-[clamp(1.4rem,2.2vw,1.9rem)] font-bold leading-snug text-ink">{t('Over two decades of healthcare excellence, surgical innovation, and specialised medical expertise.')}</p>
+        </Reveal>
+        <Reveal delay={0.08}>
+          <P>{t('From pioneering minimally invasive surgical techniques to developing a multi-specialty hospital network, Sunrise Group of Hospitals continues to shape the future of healthcare through clinical expertise, advanced technology, medical education, and compassionate care.')}</P>
+        </Reveal>
+      </div>
+    </>
+  )
+}
+
+/** Version 1: the first hero, small photographs and silent clips drifting on a white canvas. Served at #/v1. */
+function HeroV1() {
+  return (
+    <section aria-labelledby="hero-h" className="bg-white">
+      <HeroGallery>
+        <div className={cn(wrap, 'pb-20 pt-4 lg:py-10 [@media(max-height:520px)]:pb-14 [@media(max-height:520px)]:pt-3')}>
+          <Reveal><Label>{t('Sunrise Group of Hospitals')}</Label></Reveal>
+          <Reveal delay={0.08}>
+            <h1 id="hero-h" className="mt-6 text-[clamp(2rem,3.5vw,3.25rem)] font-bold leading-[1.28] tracking-[-0.02em] text-peacock [@media(max-height:520px)]:mt-3 [@media(max-height:520px)]:text-[clamp(1.5rem,5vh,2rem)]">
+              <span className="block">{t('Advancing Healthcare.')}</span>{' '}
+              <span className="block">{t('Transforming Lives.')}</span>{' '}
+              <span className="block lg:max-w-[15em]">{t('Building a Healthier Tomorrow.')}</span>
+            </h1>
+          </Reveal>
+          <Reveal delay={0.16}>
+            <p className="mt-6 font-bold italic text-peacock-600 [@media(max-height:520px)]:mt-3">{t('Care Beyond Cure.')}</p>
+            <div className="mt-2 flex flex-wrap items-center gap-x-8 gap-y-0">
+              <TextLink to="/hospitals">{t('Explore Our Hospitals')}</TextLink>
+              <TextLink to="/about/history">{t('Discover Our Journey')}</TextLink>
+            </div>
+          </Reveal>
+        </div>
+      </HeroGallery>
+      <HeroActions />
+    </section>
+  )
+}
+
 function Hero() {
   return (
     <>
@@ -84,21 +135,7 @@ function Hero() {
         </div>
       </section>
 
-      {/* The five actions: visible in the first screen on desktop and straight after the headline on phones. */}
-      <nav aria-label={t('Primary actions')} className="border-y border-line bg-white">
-        <ul className={cn(wrap, 'grid divide-line sm:grid-cols-2 sm:divide-x lg:grid-cols-5 [&>li]:border-line max-sm:[&>li:not(:first-child)]:border-t sm:[&>li:nth-child(n+3)]:border-t lg:[&>li:nth-child(n+3)]:border-t-0 sm:[&>li:last-child]:col-span-2 lg:[&>li:last-child]:col-span-1')}>
-          {actions.map((a) => <li key={a.label}><ActionTile a={a} /></li>)}
-        </ul>
-      </nav>
-
-      <div className={cn(wrap, 'grid gap-6 py-16 md:py-24 lg:grid-cols-[1fr_1.2fr] lg:gap-16')}>
-        <Reveal>
-          <p className="max-w-[26ch] text-[clamp(1.4rem,2.2vw,1.9rem)] font-bold leading-snug text-ink">{t('Over two decades of healthcare excellence, surgical innovation, and specialised medical expertise.')}</p>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <P>{t('From pioneering minimally invasive surgical techniques to developing a multi-specialty hospital network, Sunrise Group of Hospitals continues to shape the future of healthcare through clinical expertise, advanced technology, medical education, and compassionate care.')}</P>
-        </Reveal>
-      </div>
+      <HeroActions />
     </>
   )
 }
@@ -116,7 +153,7 @@ function KeyNumbers() {
     <section id="glance" aria-labelledby="glance-h" className={cn(section, 'bg-mist')}>
       <div className={wrap}>
         <Reveal>
-          <Label n="01">{t('Sunrise at a glance')}</Label>
+          <Label n="02">{t('Sunrise at a glance')}</Label>
           <h2 id="glance-h" className="mt-8 max-w-[22ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">{t('Two Decades of Progress. One Vision for Healthcare.')}</h2>
           <P className="mt-6">{t('What began as a 20-bed hospital in Kochi in 2005 has grown into a multi-speciality healthcare group with a presence across Kerala.')}</P>
           <P className="mt-3">{t('Our growth reflects a continuous commitment to medical advancement, specialised healthcare and accessible treatment.')}</P>
@@ -178,7 +215,7 @@ function DoctorDiscovery() {
         <Reveal>
           <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-end">
             <div>
-              <Label n="02">{t('Find a doctor')}</Label>
+              <Label n="03">{t('Find a doctor')}</Label>
               <h2 id="find-doctor-h" className="mt-8 max-w-[18ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">{t('Every Sunrise specialist, in one place.')}</h2>
             </div>
             <P>{t('Search doctors across all six hospitals by name, speciality, treatment, language and location.')}</P>
@@ -280,15 +317,14 @@ const hospitalList = [
   ['Kochi', 'kochi'], ['Kozhikode', 'calicut'], ['Erattupetta', 'erattupetta'], ['Changaramkulam', 'changaramkulam'], ['Kulanada', 'kulanada'], ['Kanhangad', 'kanhangad'],
 ]
 
-function Body() {
+function WhoWeAre() {
   return (
-    <>
-      <Block id="who" n="03" label="Who we are">
+      <Block id="who" n="01" label="Who we are">
         <div className="grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-24">
           <Reveal>
             <h2 id="who-h" className="max-w-[16ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">{t('From a Vision in Kochi to a Growing Healthcare Network')}</h2>
             <figure className="mt-12 hidden lg:block">
-              <img src={about('team-hafeez')} alt={t('Dr. Hafeez Rahman Padiyath and Mrs. Parveen Hafeez, founders of Sunrise')} loading="lazy" className="aspect-[5/4] w-full object-cover object-top" />
+              <img src={`${import.meta.env.BASE_URL}images/about/hafeez-rahman.png`} alt={t('Dr. Hafeez Rahman Padiyath, founder of Sunrise')} width={832} height={1064} loading="lazy" className="mx-auto h-auto w-full max-w-[26rem]" />
             </figure>
           </Reveal>
           <Reveal delay={0.08} className="space-y-6">
@@ -301,7 +337,12 @@ function Body() {
           </Reveal>
         </div>
       </Block>
+  )
+}
 
+function Body() {
+  return (
+    <>
       <Block id="pillars" n="04" label="Our two core pillars" tone="mist">
         <Reveal>
           <h2 id="pillars-h" className="max-w-[20ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">{t('Built on Surgical Excellence. Connected Through a Strong Healthcare Network.')}</h2>
@@ -553,14 +594,36 @@ function Body() {
 }
 
 
-export function LuxuryHome() {
+/** Review aid: flips between the two hero versions. Bottom left, clear of the floating Book bar on the right. */
+function VersionSwitch({ version }: { version: 1 | 2 }) {
+  const item = (v: 1 | 2, to: string) => (
+    <Link
+      to={to}
+      aria-current={version === v ? 'page' : undefined}
+      onClick={() => window.scrollTo({ top: 0 })}
+      className={cn('px-4 py-2 text-[0.8125rem] font-bold transition-colors', version === v ? 'bg-peacock text-white' : 'text-ink hover:bg-mist')}
+    >
+      {t('Version')} {v}
+    </Link>
+  )
+  return (
+    <div role="group" aria-label={t('Hero version')} className="fixed bottom-20 left-4 z-[60] flex divide-x divide-line overflow-hidden rounded-full border border-line bg-white shadow-[0_10px_30px_-12px_rgba(35,31,32,0.35)] md:bottom-6 md:left-6">
+      {item(1, '/v1')}
+      {item(2, '/v2')}
+    </div>
+  )
+}
+
+export function LuxuryHome({ version = 2 }: { version?: 1 | 2 }) {
   useDocTitle(t('Home'))
   return (
-    <LuxuryFrame overlay>
-      <Hero />
+    <LuxuryFrame overlay={version === 2}>
+      {version === 1 ? <HeroV1 /> : <Hero />}
+      <WhoWeAre />
       <KeyNumbers />
       <DoctorDiscovery />
       <Body />
+      <VersionSwitch version={version} />
     </LuxuryFrame>
   )
 }

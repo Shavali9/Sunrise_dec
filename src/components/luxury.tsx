@@ -16,7 +16,7 @@ export const section = 'py-24 md:py-36'
 /** Small numbered label. The number is decorative; the words carry the meaning. */
 export function Label({ n, children }: { n?: string; children: ReactNode }) {
   return (
-    <p className="flex items-center gap-4 text-[0.75rem] font-bold uppercase tracking-[.22em] text-peacock-600">
+    <p className="flex items-center gap-4 text-[0.75rem] font-bold uppercase tracking-[.22em] text-peacock">
       {n && <span aria-hidden className="tabular-nums text-chrome">{n}</span>}
       <span aria-hidden className="h-px w-10 bg-sand" />
       {children}
@@ -88,8 +88,8 @@ export function Header({ overlay }: { overlay?: boolean }) {
       {/* The frosted glass is its own layer, not the header's: a backdrop-filter on the header itself would stop the open menu panels (its children) from frosting the page behind them. */}
       <div aria-hidden className={cn('pointer-events-none absolute inset-0 -z-10 bg-white/60 backdrop-blur-xl backdrop-saturate-150 transition-opacity duration-300', dark && 'opacity-0')} />
       <UtilityBar />
-      <div className={cn(wrap, 'header-row flex flex-wrap items-center gap-x-10 xl:h-[4.75rem] xl:flex-nowrap')}>
-        <Link to="/" aria-label={t('Sunrise Group of Hospitals, home')} className="shrink-0 py-4 xl:py-0"><Logo variant={dark ? 'white' : 'color'} className={dark ? 'h-14 xl:h-[4.25rem]' : 'h-11'} /></Link>
+      <div className={cn(wrap, 'header-row flex flex-wrap items-center gap-x-10 md:pt-3 xl:h-[5.5rem] xl:flex-nowrap xl:pt-0')}>
+        <Link to="/" aria-label={t('Sunrise Group of Hospitals, home')} className="shrink-0 py-4 xl:py-0"><Logo variant={dark ? 'white' : 'color'} className="h-14 xl:h-[4.25rem]" /></Link>
         <MegaNav className="header-nav order-last hidden w-full border-t border-line md:block xl:order-none xl:w-auto xl:border-0 [@media(max-height:520px)]:!hidden" />
         <div className="header-tools ml-auto flex items-center gap-3 py-3 xl:py-0">
           <LanguageSwitch className="lang-tablet hidden text-[0.8125rem] font-bold md:flex lg:hidden [@media(max-height:520px)]:!hidden" />

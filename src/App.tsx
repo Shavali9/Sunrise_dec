@@ -35,7 +35,9 @@ export default function App() {
     case '/pharmacy': return <LuxuryPharmacy />
     case '/select': return <LuxurySelect />
     case '/feedback': return <LuxuryFeedback />
-    case '/': return <LuxuryHome />
+    case '/v1': return <LuxuryHome version={1} />
+    case '/v2':
+    case '/': return <LuxuryHome version={2} />
     default: return <NotBuilt path={path} />
   }
 }

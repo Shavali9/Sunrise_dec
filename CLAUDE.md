@@ -45,6 +45,8 @@ White canvas, hairline rules, ink + teal. Teal (`peacock`, #038fa0 from the bran
 - Layout reference: 21st.dev mega-menu navbars (category rail + link list + feature card); skiper-ui Link002 for the "view all" links. Code was not installed from them (the project has its own router and tokens).
 
 ## Home hero
+
+**Two versions.** `#/` and `#/v2` show Version 2 (cinematic Kochi hero, overlay header). `#/v1` shows Version 1, the earlier hero of photographs and silent clips on a white canvas (`src/components/hero-gallery.tsx`, clips in `public/videos`). Both share the rest of the page; `LuxuryHome({ version })` in `src/pages/Home.tsx` picks the hero.
 `src/components/kochi-hero.tsx` + the `.hero-*` rules at the end of `index.css`: a full-screen photo of Sunrise Kochi at sunrise (reference supplied by the client: sky, then building, then the name KOCHI coming up slowly behind the building). The photo is two layers in `public/images/hero/`: `kochi-sky.webp` (sky with the building painted out) and `kochi-building.webp` (transparent cutout of the building, the left tower and the ground); the name sits between them. Timeline: dark lifts 0.1-2.7s, building rises from 0.9s, KOCHI from 2.1s over ~3s; `prefers-reduced-motion` shows the finished frame.
 - The layers were made from the client's photo with macOS Vision plus hand-drawn polygons for the tower and ground. If the photo is replaced, redo both layers; the sky layer shows a faint building-shaped ghost only during the first seconds.
 - `LuxuryFrame overlay` (used by Home only) makes the header transparent with white type and the white logo over the hero; it turns into the normal white bar after 24px of scroll (`data-tone` on the header, rules in `index.css`).
