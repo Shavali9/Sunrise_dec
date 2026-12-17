@@ -106,6 +106,7 @@ function HeroV1() {
           </Reveal>
         </div>
       </HeroGallery>
+      <WhoWeAre />
       <HeroActions />
     </section>
   )
@@ -115,6 +116,7 @@ function Hero() {
   return (
     <>
       <KochiHero />
+      <WhoWeAre />
       <section aria-labelledby="intro-h" className="bg-white">
         <div className={cn(wrap, 'py-16 md:py-24')}>
           <Reveal><Label>{t('Sunrise Group of Hospitals')}</Label></Reveal>
@@ -317,9 +319,15 @@ const hospitalList = [
   ['Kochi', 'kochi'], ['Kozhikode', 'calicut'], ['Erattupetta', 'erattupetta'], ['Changaramkulam', 'changaramkulam'], ['Kulanada', 'kulanada'], ['Kanhangad', 'kanhangad'],
 ]
 
+/** Bold, dark-teal names inside running text. Matches the English names and their Malayalam spellings (with the "-um" ending kept whole). */
+const NAME_RE = /(Dr\. Hafeez Rahman Padiyath|Mrs\. Parveen Hafeez|ഡോ\. ഹഫീസ് റഹ്മാൻ പടിയത്ത(?:്|ും)?|ശ്രീമതി പർവീൺ ഹഫീസ(?:്|ും)?)/g
+function Names({ children }: { children: string }) {
+  return <>{children.split(NAME_RE).map((part, i) => (i % 2 ? <strong key={i} className="font-bold text-peacock-600">{part}</strong> : part))}</>
+}
+
 function WhoWeAre() {
   return (
-      <Block id="who" n="01" label="Who we are">
+      <Block id="who" n="01" label="Who we are" tone="mist">
         <div className="grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-24">
           <Reveal>
             <h2 id="who-h" className="max-w-[16ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">{t('From a Vision in Kochi to a Growing Healthcare Network')}</h2>
@@ -328,7 +336,7 @@ function WhoWeAre() {
             </figure>
           </Reveal>
           <Reveal delay={0.08} className="space-y-6">
-            <P>{t('Founded in 2005 by Dr. Hafeez Rahman Padiyath and Mrs. Parveen Hafeez, Sunrise Group of Hospitals began with a vision to make advanced healthcare accessible through medical expertise, innovation and compassionate service.')}</P>
+            <P><Names>{t('Founded in 2005 by Dr. Hafeez Rahman Padiyath and Mrs. Parveen Hafeez, Sunrise Group of Hospitals began with a vision to make advanced healthcare accessible through medical expertise, innovation and compassionate service.')}</Names></P>
             <P>{t('Starting with a 20-bed hospital and two departments in Kochi, Sunrise has steadily expanded its clinical capabilities, infrastructure and geographical presence.')}</P>
             <P>{t('Over the years, we have developed expertise in minimally invasive surgery, strengthened our multi-speciality medical services, invested in advanced technologies and established a network of hospitals serving communities across Kerala.')}</P>
             <p className="max-w-[60ch] border-l-2 border-chrome pl-6 text-[1.1875rem] font-bold leading-[1.6] text-ink">{t('Today, Sunrise represents a growing healthcare organisation built around two core strengths: advanced medical and surgical capabilities, and a connected network of specialised hospitals.')}</p>
@@ -619,7 +627,6 @@ export function LuxuryHome({ version = 2 }: { version?: 1 | 2 }) {
   return (
     <LuxuryFrame overlay={version === 2}>
       {version === 1 ? <HeroV1 /> : <Hero />}
-      <WhoWeAre />
       <KeyNumbers />
       <DoctorDiscovery />
       <Body />
