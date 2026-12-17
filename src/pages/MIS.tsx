@@ -19,7 +19,7 @@ import { useDocTitle } from '../components/chrome'
 const about = (n: string) => `${import.meta.env.BASE_URL}images/about/${n}.jpg`
 
 const H2 = ({ id, children, className }: { id: string; children: ReactNode; className?: string }) => (
-  <h2 id={id} className={cn('mt-8 max-w-[20ch] text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink', className)}>{children}</h2>
+  <h2 id={id} className={cn('mt-8 max-w-[20ch] text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock', className)}>{children}</h2>
 )
 
 /* Procedure categories: grouped from the client's focus areas; each procedure comes from the treatments data. */
@@ -110,11 +110,11 @@ export function LuxuryMIS() {
           <div>
             <Reveal><Label>Surgical excellence</Label></Reveal>
             <Reveal delay={0.08}>
-              <h1 id="mis-h" className="mt-8 max-w-[16ch] text-[clamp(2.4rem,4.8vw,4.2rem)] font-bold leading-[1.08] tracking-[-0.035em] text-ink">Leadership in Minimally Invasive Surgery</h1>
+              <h1 id="mis-h" className="mt-8 max-w-[16ch] text-[clamp(2.4rem,4.8vw,4.2rem)] font-bold leading-[1.08] tracking-[-0.035em] text-peacock">Leadership in Minimally Invasive Surgery</h1>
               <p className="mt-7 max-w-[46ch] text-[1.1875rem] font-bold leading-snug text-ink">Sunrise has developed a strong foundation in minimally invasive surgery and advanced surgical techniques.</p>
               <P className="mt-5">Our clinical capabilities include laparoscopic, endoscopic and robotic-assisted procedures across selected medical and surgical specialities.</P>
               <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3">
-                <Link to="/book" className="inline-flex h-14 items-center gap-2 rounded-full bg-sun px-8 font-bold text-ink transition hover:bg-sun-300"><CalendarPlus size={18} weight="bold" aria-hidden /> Book a consultation</Link>
+                <Link to="/book" className="inline-flex h-14 items-center gap-2 rounded-full bg-peacock px-8 font-bold text-white transition hover:bg-peacock-600"><CalendarPlus size={18} weight="bold" aria-hidden /> Book a consultation</Link>
                 <TextLink to="#surgeons">Meet our surgeons</TextLink>
               </div>
             </Reveal>
@@ -228,7 +228,7 @@ export function LuxuryMIS() {
             <img src={about('tl-legends')} alt="Dr. Hafeez Rahman Padiyath speaking at the LEGENDS international conference" loading="lazy" className="aspect-[16/10] h-full w-full object-cover lg:aspect-auto" />
             <div className="p-8 md:p-12">
               <Label n="05">Training and knowledge sharing</Label>
-              <h2 id="mis-train" className="mt-6 max-w-[20ch] text-[clamp(1.7rem,3vw,2.5rem)] font-bold leading-[1.15] tracking-[-0.025em] text-ink">Advancing surgery by teaching it</h2>
+              <h2 id="mis-train" className="mt-6 max-w-[20ch] text-[clamp(1.7rem,3vw,2.5rem)] font-bold leading-[1.15] tracking-[-0.025em] text-peacock">Advancing surgery by teaching it</h2>
               <P className="mt-5">Through surgeon training programmes, international medical conferences, workshops and educational initiatives, Sunrise supports the development of medical professionals and the advancement of surgical practice.</P>
               <ul className="mt-6 space-y-3 text-[1rem] leading-relaxed text-muted">
                 <li><strong className="text-ink">LEGENDS</strong> – International Gynaecology Conference, bringing specialists together to share knowledge.</li>
@@ -260,7 +260,7 @@ export function LuxuryMIS() {
           <h2 id="mis-cta" className="mx-auto max-w-[20ch] text-[clamp(2rem,4.2vw,3.4rem)] font-bold leading-[1.12] tracking-[-0.03em]">Talk to a Sunrise surgeon about your options.</h2>
           <p className="mx-auto mt-6 max-w-[56ch] text-[1.125rem] leading-[1.8] text-white/75">Book a consultation and your surgeon will explain which approach is right for you.</p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <Link to="/book" className="inline-flex h-14 items-center gap-2 rounded-full bg-sun px-8 font-bold text-ink hover:bg-sun-300"><CalendarPlus size={18} weight="bold" aria-hidden /> Book Appointment</Link>
+            <Link to="/book" className="inline-flex h-14 items-center gap-2 rounded-full bg-peacock px-8 font-bold text-white hover:bg-peacock-600"><CalendarPlus size={18} weight="bold" aria-hidden /> Book Appointment</Link>
             <a href={`tel:${GROUP_TEL}`} className="inline-flex h-14 items-center gap-2 rounded-full px-8 font-bold ring-1 ring-white/40 hover:bg-white/10"><Phone size={18} weight="bold" aria-hidden /> {GROUP_PHONE}</a>
           </div>
         </Reveal>

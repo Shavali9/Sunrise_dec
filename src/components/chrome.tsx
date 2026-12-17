@@ -32,7 +32,7 @@ export function SearchLink({ className }: { className?: string }) {
 export function SiteFooter({ tone = 'light' }: { tone?: 'light' | 'dark' | 'sun' }) {
   const dark = tone === 'dark'
   return (
-    <footer className={cn('px-5 pb-28 pt-16 lg:pb-16', dark ? 'on-dark bg-ink text-white' : tone === 'sun' ? 'bg-sun text-ink' : 'bg-mist text-ink')}>
+    <footer className={cn('px-5 pb-28 pt-16 lg:pb-16', dark ? 'on-dark bg-ink text-white' : tone === 'sun' ? 'bg-peacock text-white' : 'bg-mist text-ink')}>
       <div className="mx-auto grid max-w-[82.5rem] gap-10 md:grid-cols-[1.2fr_1fr_1fr_1fr]">
         <div>
           <Logo variant={dark ? 'white' : 'color'} className="h-12" />

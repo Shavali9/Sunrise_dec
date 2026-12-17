@@ -167,7 +167,7 @@ function BookingForm() {
         <Consent id={`${uid}c`} checked={consent} onChange={setConsent} error={err.consent}>I agree that Sunrise may use my name and contact details to confirm this appointment and contact me about it, as described in the <Link to="/privacy" className="font-bold text-ink underline">privacy policy</Link>.</Consent>
       </div>
       <div className="flex flex-wrap items-center gap-6">
-        <button className="inline-flex h-14 items-center gap-2 rounded-full bg-sun px-8 font-bold text-ink transition hover:bg-sun-300">Request appointment <ArrowRight size={18} weight="bold" aria-hidden /></button>
+        <button className="inline-flex h-14 items-center gap-2 rounded-full bg-peacock px-8 font-bold text-white transition hover:bg-peacock-600">Request appointment <ArrowRight size={18} weight="bold" aria-hidden /></button>
         <p className="text-[0.875rem] text-muted">Or call <a href={`tel:${GROUP_TEL}`} className="font-bold text-ink underline">{GROUP_PHONE}</a></p>
       </div>
     </form>
@@ -183,7 +183,7 @@ export function LuxuryBook() {
           <Reveal><Label>Appointments</Label></Reveal>
           <Reveal delay={0.08}>
             <div className="mt-8 grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-20">
-              <h1 id="bk-h" className="max-w-[14ch] text-[clamp(2.4rem,5vw,4.4rem)] font-bold leading-[1.06] tracking-[-0.035em] text-ink">Book an appointment.</h1>
+              <h1 id="bk-h" className="max-w-[14ch] text-[clamp(2.4rem,5vw,4.4rem)] font-bold leading-[1.06] tracking-[-0.035em] text-peacock">Book an appointment.</h1>
               <P>Tell us where, with whom and when. A Sunrise coordinator will call to confirm your time, usually within working hours.</P>
             </div>
           </Reveal>

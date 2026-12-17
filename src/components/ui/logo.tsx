@@ -1,4 +1,5 @@
 import raw from '../../assets/logo.svg?raw'
+import whiteRaw from '../../assets/logo-white.svg?raw'
 import markRaw from '../../assets/mark.svg?raw'
 import rayRaw from '../../assets/ray.svg?raw'
 import { cn } from '../../lib/cn'
@@ -6,7 +7,8 @@ import { cn } from '../../lib/cn'
 // Inline fills per path: <style> class rules would leak between the two inline copies.
 const base = raw.replace(/<defs>[\s\S]*?<\/defs>/, '').replace(/id="[^"]*"|data-name="[^"]*"/g, '')
 const colored = base.replace(/class="cls-1"/g, 'fill="#ffcb05"').replace(/class="cls-2"/g, 'fill="#faa61a"').replace(/class="cls-3"/g, 'fill="#008da2"')
-const white = base.replace(/class="cls-\d"/g, 'fill="#ffffff"')
+// The white logo is its own file: it carries the "CARE BEYOND CURE" line that the colour file does not.
+const white = whiteRaw.replace(/<\?xml[^>]*\?>/, '').replace(/<defs>[\s\S]*?<\/defs>/, '').replace(/id="[^"]*"|data-name="[^"]*"/g, '').replace(/class="cls-\d"/g, 'fill="#ffffff"')
 
 export function Logo({ variant = 'color', className }: { variant?: 'color' | 'white'; className?: string }) {
   return (

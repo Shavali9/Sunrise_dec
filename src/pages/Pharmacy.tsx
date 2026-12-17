@@ -125,11 +125,11 @@ export function LuxuryPharmacy() {
           <div>
             <Reveal><Label>Healthcare initiative</Label></Reveal>
             <Reveal delay={0.08}>
-              <h1 id="ph-h" className="mt-8 max-w-[14ch] text-[clamp(2.4rem,5vw,4.4rem)] font-bold leading-[1.06] tracking-[-0.035em] text-ink">Sunrise Pharmacy Network</h1>
+              <h1 id="ph-h" className="mt-8 max-w-[14ch] text-[clamp(2.4rem,5vw,4.4rem)] font-bold leading-[1.06] tracking-[-0.035em] text-peacock">Sunrise Pharmacy Network</h1>
               <p className="mt-7 max-w-[44ch] text-[1.1875rem] font-bold leading-snug text-ink">Medicines and pharmacy care from Sunrise, closer to where you live.</p>
               <P className="mt-5">Our pharmacy network is growing across Kerala. Find a Sunrise Pharmacy near you, or ask about home delivery.</P>
               <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3">
-                <a href="#find" onClick={(e) => { e.preventDefault(); document.getElementById('find')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }} className="inline-flex h-14 items-center gap-2 rounded-full bg-sun px-8 font-bold text-ink transition hover:bg-sun-300"><MapPin size={18} weight="bold" aria-hidden /> Find a pharmacy</a>
+                <a href="#find" onClick={(e) => { e.preventDefault(); document.getElementById('find')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }} className="inline-flex h-14 items-center gap-2 rounded-full bg-peacock px-8 font-bold text-white transition hover:bg-peacock-600"><MapPin size={18} weight="bold" aria-hidden /> Find a pharmacy</a>
                 <TextLink to="#home-care">Home care services</TextLink>
               </div>
             </Reveal>
@@ -148,7 +148,7 @@ export function LuxuryPharmacy() {
         <div className={wrap}>
           <Reveal>
             <Label n="01">What we offer</Label>
-            <h2 id="ph-svc" className="mt-8 max-w-[20ch] text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink">Pharmacy care, made convenient.</h2>
+            <h2 id="ph-svc" className="mt-8 max-w-[20ch] text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">Pharmacy care, made convenient.</h2>
           </Reveal>
           <ul className="mt-14 grid gap-px bg-ink/15 md:grid-cols-2">
             {[
@@ -173,7 +173,7 @@ export function LuxuryPharmacy() {
         <div className={wrap}>
           <Reveal>
             <Label n="02">Find a pharmacy</Label>
-            <h2 id="ph-find" className="mt-8 max-w-[20ch] text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink">Our network of locations</h2>
+            <h2 id="ph-find" className="mt-8 max-w-[20ch] text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">Our network of locations</h2>
             <P className="mt-6">Search by town or district. New locations appear here as the network grows.</P>
           </Reveal>
           <Directory />
@@ -185,7 +185,7 @@ export function LuxuryPharmacy() {
         <div className={cn(wrap, 'grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-24')}>
           <Reveal>
             <Label n="03">Sunrise Home Care</Label>
-            <h2 id="ph-hc" className="mt-8 max-w-[16ch] text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink">Care that comes to you.</h2>
+            <h2 id="ph-hc" className="mt-8 max-w-[16ch] text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">Care that comes to you.</h2>
             <P className="mt-6">Pharmacy and home care are planned to grow together as a separate Sunrise vertical, extending care beyond hospital walls.</P>
             <P className="mt-4">To ask about home care services, call us and we will connect you with the right team.</P>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
@@ -204,7 +204,7 @@ export function LuxuryPharmacy() {
         <Reveal className={cn(wrap, 'text-center')}>
           <h2 id="ph-cta" className="mx-auto max-w-[20ch] text-[clamp(2rem,4.2vw,3.4rem)] font-bold leading-[1.12] tracking-[-0.03em]">Need a medicine, or a consultation?</h2>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <Link to="/book" className="inline-flex h-14 items-center gap-2 rounded-full bg-sun px-8 font-bold text-ink hover:bg-sun-300"><CalendarPlus size={18} weight="bold" aria-hidden /> Book Appointment</Link>
+            <Link to="/book" className="inline-flex h-14 items-center gap-2 rounded-full bg-peacock px-8 font-bold text-white hover:bg-peacock-600"><CalendarPlus size={18} weight="bold" aria-hidden /> Book Appointment</Link>
             <a href={`tel:${GROUP_TEL}`} className="inline-flex h-14 items-center gap-2 rounded-full px-8 font-bold ring-1 ring-white/40 hover:bg-white/10"><Phone size={18} weight="bold" aria-hidden /> {GROUP_PHONE}</a>
           </div>
         </Reveal>

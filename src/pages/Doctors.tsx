@@ -42,7 +42,7 @@ function DoctorCard({ d }: { d: BranchDoctor }) {
       </dl>
       <div className="flex items-center justify-between gap-3 border-t border-line px-5 py-3 md:px-6">
         <span className="whitespace-nowrap"><TextLink to={`/doctors/${d.slug}`}>View profile</TextLink></span>
-        <Link to={`/book?doctor=${d.slug}`} className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-sun px-4 text-[0.875rem] font-bold text-ink transition hover:bg-sun-300"><CalendarPlus size={16} weight="bold" aria-hidden /> Book</Link>
+        <Link to={`/book?doctor=${d.slug}`} className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-peacock px-4 text-[0.875rem] font-bold text-white transition hover:bg-peacock-600"><CalendarPlus size={16} weight="bold" aria-hidden /> Book</Link>
       </div>
     </article>
   )
@@ -110,7 +110,7 @@ export function LuxuryDoctors() {
           <Reveal><Label>Our doctors</Label></Reveal>
           <Reveal delay={0.08}>
             <div className="mt-8 grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-20">
-              <h1 id="fd-h" className="max-w-[16ch] text-[clamp(2.4rem,5vw,4.4rem)] font-bold leading-[1.06] tracking-[-0.035em] text-ink">Find the right doctor.</h1>
+              <h1 id="fd-h" className="max-w-[16ch] text-[clamp(2.4rem,5vw,4.4rem)] font-bold leading-[1.06] tracking-[-0.035em] text-peacock">Find the right doctor.</h1>
               <P>Search {allDoctors.length} Sunrise specialists by name, speciality, treatment, language and hospital. Not sure who to see? <TextLink to="/symptom-checker">Start with your symptoms</TextLink></P>
             </div>
           </Reveal>
@@ -194,7 +194,7 @@ export function LuxuryDoctorProfile({ slug }: { slug: string }) {
       <LuxuryFrame>
         <section className={cn(wrap, 'py-32')} aria-labelledby="dp-nf">
           <Label>Our doctors</Label>
-          <h1 id="dp-nf" className="mt-8 max-w-[18ch] text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink">We could not find that doctor.</h1>
+          <h1 id="dp-nf" className="mt-8 max-w-[18ch] text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">We could not find that doctor.</h1>
           <div className="mt-8"><TextLink to="/doctors">Back to all doctors</TextLink></div>
         </section>
       </LuxuryFrame>
@@ -221,7 +221,7 @@ export function LuxuryDoctorProfile({ slug }: { slug: string }) {
           </Reveal>
           <Reveal delay={0.08}>
             <Label>{deptName(d) || 'Sunrise doctor'}</Label>
-            <h1 id="dp-h" className="mt-8 text-[clamp(2.2rem,4.4vw,3.8rem)] font-bold leading-[1.08] tracking-[-0.035em] text-ink">{d.name}</h1>
+            <h1 id="dp-h" className="mt-8 text-[clamp(2.2rem,4.4vw,3.8rem)] font-bold leading-[1.08] tracking-[-0.035em] text-peacock">{d.name}</h1>
             <p className="mt-4 max-w-[40ch] text-[1.1875rem] font-bold leading-snug text-ink">{d.area}</p>
             <p className="mt-2 text-[1rem] text-muted">{d.quals}</p>
             <dl className="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2">
@@ -230,7 +230,7 @@ export function LuxuryDoctorProfile({ slug }: { slug: string }) {
               ))}
             </dl>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
-              <Link to={`/book?doctor=${d.slug}`} className="inline-flex h-14 items-center gap-2 rounded-full bg-sun px-8 font-bold text-ink transition hover:bg-sun-300"><CalendarPlus size={18} weight="bold" aria-hidden /> Book appointment</Link>
+              <Link to={`/book?doctor=${d.slug}`} className="inline-flex h-14 items-center gap-2 rounded-full bg-peacock px-8 font-bold text-white transition hover:bg-peacock-600"><CalendarPlus size={18} weight="bold" aria-hidden /> Book appointment</Link>
               <a href={`tel:${GROUP_TEL}`} className="inline-flex min-h-12 items-center gap-2 font-bold text-ink hover:text-peacock-600"><Phone size={18} weight="bold" aria-hidden /> {GROUP_PHONE}</a>
             </div>
           </Reveal>
@@ -240,7 +240,7 @@ export function LuxuryDoctorProfile({ slug }: { slug: string }) {
       {(d.overview.length > 0 || d.bio) && (
         <section aria-labelledby="dp-about" className={cn(section, 'bg-mist')}>
           <div className={cn(wrap, 'grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24')}>
-            <Reveal><Label n="01">About</Label><h2 id="dp-about" className="mt-8 max-w-[14ch] text-[clamp(1.8rem,3.4vw,2.8rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink">About {d.name.replace(/^Dr\.?\s+/, 'Dr. ').split(' ').slice(0, 2).join(' ')}</h2></Reveal>
+            <Reveal><Label n="01">About</Label><h2 id="dp-about" className="mt-8 max-w-[14ch] text-[clamp(1.8rem,3.4vw,2.8rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">About {d.name.replace(/^Dr\.?\s+/, 'Dr. ').split(' ').slice(0, 2).join(' ')}</h2></Reveal>
             <Reveal delay={0.08}>
               {(d.overview.length ? d.overview : [d.bio]).map((p, i) => <P key={i} className={i ? 'mt-5' : ''}>{p}</P>)}
               <p className="mt-8 border-l-2 border-chrome pl-4 text-[0.8125rem] leading-relaxed text-muted">Profile text is copied from the current Sunrise website. Figures and claims in it need NMC compliance review before publication.</p>
@@ -252,7 +252,7 @@ export function LuxuryDoctorProfile({ slug }: { slug: string }) {
       {d.highlights.length > 0 && (
         <section aria-labelledby="dp-hi" className={cn(section, 'bg-white')}>
           <div className={cn(wrap, 'grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24')}>
-            <Reveal><Label n="02">Highlights</Label><h2 id="dp-hi" className="mt-8 max-w-[14ch] text-[clamp(1.8rem,3.4vw,2.8rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink">Surgical innovations and highlights</h2></Reveal>
+            <Reveal><Label n="02">Highlights</Label><h2 id="dp-hi" className="mt-8 max-w-[14ch] text-[clamp(1.8rem,3.4vw,2.8rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">Surgical innovations and highlights</h2></Reveal>
             <Reveal delay={0.08}><ul>{d.highlights.map((h) => <li key={h} className="flex gap-4 border-t border-ink/15 py-4 text-[1rem] leading-[1.7] text-muted last:border-b"><span aria-hidden className="mt-[0.7rem] h-1.5 w-1.5 shrink-0 rounded-full bg-chrome" />{h}</li>)}</ul></Reveal>
           </div>
         </section>
@@ -261,7 +261,7 @@ export function LuxuryDoctorProfile({ slug }: { slug: string }) {
       {hasAwards && (
         <section aria-labelledby="dp-aw" className={cn(section, 'bg-mist')}>
           <div className={cn(wrap, 'grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24')}>
-            <Reveal><Label n="03">Recognition</Label><h2 id="dp-aw" className="mt-8 max-w-[14ch] text-[clamp(1.8rem,3.4vw,2.8rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink">Awards and recognitions</h2></Reveal>
+            <Reveal><Label n="03">Recognition</Label><h2 id="dp-aw" className="mt-8 max-w-[14ch] text-[clamp(1.8rem,3.4vw,2.8rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">Awards and recognitions</h2></Reveal>
             <Reveal delay={0.08} className="space-y-10">
               {awardGroups.map(([k, label]) => d.awards[k]?.length ? (
                 <div key={k}><h3 className="text-[0.75rem] font-bold uppercase tracking-[.18em] text-peacock-600">{label}</h3>
@@ -275,7 +275,7 @@ export function LuxuryDoctorProfile({ slug }: { slug: string }) {
       {trNames.length > 0 && (
         <section aria-labelledby="dp-tr" className={cn(section, 'bg-white')}>
           <div className={wrap}>
-            <Reveal><Label n={hasAwards ? '04' : '03'}>Treatments</Label><h2 id="dp-tr" className="mt-8 max-w-[20ch] text-[clamp(1.8rem,3.4vw,2.8rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink">Conditions and procedures in {deptName(d)}</h2></Reveal>
+            <Reveal><Label n={hasAwards ? '04' : '03'}>Treatments</Label><h2 id="dp-tr" className="mt-8 max-w-[20ch] text-[clamp(1.8rem,3.4vw,2.8rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">Conditions and procedures in {deptName(d)}</h2></Reveal>
             <ul className="mt-10 flex flex-wrap gap-3">{trNames.map((t) => <li key={t.slug}><Link to={`/treatments/${t.slug}`} className="inline-flex min-h-11 items-center border border-line px-5 text-[0.9375rem] font-bold text-ink transition hover:border-ink">{t.name}</Link></li>)}</ul>
           </div>
         </section>
@@ -284,7 +284,7 @@ export function LuxuryDoctorProfile({ slug }: { slug: string }) {
       {related.length > 0 && (
         <section aria-labelledby="dp-rel" className={cn(section, 'bg-mist')}>
           <div className={wrap}>
-            <Reveal><Label>Same speciality</Label><h2 id="dp-rel" className="mt-8 max-w-[20ch] text-[clamp(1.8rem,3.4vw,2.8rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink">Other {deptName(d)} doctors</h2></Reveal>
+            <Reveal><Label>Same speciality</Label><h2 id="dp-rel" className="mt-8 max-w-[20ch] text-[clamp(1.8rem,3.4vw,2.8rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">Other {deptName(d)} doctors</h2></Reveal>
             <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">{related.map((r) => <li key={r.slug}><DoctorCard d={r} /></li>)}</ul>
             <div className="mt-10"><TextLink to="/doctors">All Sunrise doctors</TextLink></div>
           </div>

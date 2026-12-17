@@ -5,7 +5,7 @@ import {
 import { useMemo, useState, type ReactNode } from 'react'
 import { Link } from '../router'
 import { Reveal } from '../components/ui/reveal'
-import { HeroGallery } from '../components/hero-gallery'
+import { KochiHero } from '../components/kochi-hero'
 import { Label, LuxuryFrame, P, Select, TextLink, section, wrap } from '../components/luxury'
 import { useDocTitle } from '../components/chrome'
 import { allDoctors, departments, GROUP_TEL, img, treatments } from '../content'
@@ -45,7 +45,7 @@ function ActionTile({ a }: { a: (typeof actions)[number] }) {
   )
   const body = (
     <>
-      <span className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-full ring-1', a.primary ? 'bg-sun text-ink ring-sun' : a.alert ? 'bg-white text-alert ring-white' : 'text-peacock-600 ring-line')}>
+      <span className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-full ring-1', a.primary ? 'bg-peacock text-white ring-peacock' : a.alert ? 'bg-white text-alert ring-white' : 'text-peacock-600 ring-line')}>
         <a.Icon size={22} weight="regular" aria-hidden />
       </span>
       <span className="min-w-0">
@@ -62,29 +62,30 @@ function ActionTile({ a }: { a: (typeof actions)[number] }) {
 
 function Hero() {
   return (
-    <section aria-labelledby="hero-h" className="bg-white">
-      <HeroGallery>
-        <div className={cn(wrap, 'pb-20 pt-4 lg:py-10 [@media(max-height:520px)]:pb-14 [@media(max-height:520px)]:pt-3')}>
+    <>
+      <KochiHero />
+      <section aria-labelledby="intro-h" className="bg-white">
+        <div className={cn(wrap, 'py-16 md:py-24')}>
           <Reveal><Label>{t('Sunrise Group of Hospitals')}</Label></Reveal>
           <Reveal delay={0.08}>
-            <h1 id="hero-h" className="mt-6 text-[clamp(2rem,3.5vw,3.25rem)] font-bold leading-[1.28] tracking-[-0.02em] text-ink [@media(max-height:520px)]:mt-3 [@media(max-height:520px)]:text-[1.6rem]">
+            <h2 id="intro-h" className="mt-6 text-[clamp(2rem,3.5vw,3.25rem)] font-bold leading-[1.28] tracking-[-0.02em] text-peacock">
               <span className="block">{t('Advancing Healthcare.')}</span>{' '}
               <span className="block">{t('Transforming Lives.')}</span>{' '}
               <span className="block lg:max-w-[15em]">{t('Building a Healthier Tomorrow.')}</span>
-            </h1>
+            </h2>
           </Reveal>
           <Reveal delay={0.16}>
-            <p className="mt-6 font-bold italic text-peacock-600 [@media(max-height:520px)]:mt-3">{t('Care Beyond Cure.')}</p>
+            <p className="mt-6 font-bold italic text-peacock-600">{t('Care Beyond Cure.')}</p>
             <div className="mt-2 flex flex-wrap items-center gap-x-8 gap-y-0">
               <TextLink to="/hospitals">{t('Explore Our Hospitals')}</TextLink>
               <TextLink to="/about/history">{t('Discover Our Journey')}</TextLink>
             </div>
           </Reveal>
         </div>
-      </HeroGallery>
+      </section>
 
       {/* The five actions: visible in the first screen on desktop and straight after the headline on phones. */}
-      <nav aria-label={t('Primary actions')} className="border-y border-line">
+      <nav aria-label={t('Primary actions')} className="border-y border-line bg-white">
         <ul className={cn(wrap, 'grid divide-line sm:grid-cols-2 sm:divide-x lg:grid-cols-5 [&>li]:border-line max-sm:[&>li:not(:first-child)]:border-t sm:[&>li:nth-child(n+3)]:border-t lg:[&>li:nth-child(n+3)]:border-t-0 sm:[&>li:last-child]:col-span-2 lg:[&>li:last-child]:col-span-1')}>
           {actions.map((a) => <li key={a.label}><ActionTile a={a} /></li>)}
         </ul>
@@ -98,7 +99,7 @@ function Hero() {
           <P>{t('From pioneering minimally invasive surgical techniques to developing a multi-specialty hospital network, Sunrise Group of Hospitals continues to shape the future of healthcare through clinical expertise, advanced technology, medical education, and compassionate care.')}</P>
         </Reveal>
       </div>
-    </section>
+    </>
   )
 }
 
@@ -116,7 +117,7 @@ function KeyNumbers() {
       <div className={wrap}>
         <Reveal>
           <Label n="01">{t('Sunrise at a glance')}</Label>
-          <h2 id="glance-h" className="mt-8 max-w-[22ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink">{t('Two Decades of Progress. One Vision for Healthcare.')}</h2>
+          <h2 id="glance-h" className="mt-8 max-w-[22ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">{t('Two Decades of Progress. One Vision for Healthcare.')}</h2>
           <P className="mt-6">{t('What began as a 20-bed hospital in Kochi in 2005 has grown into a multi-speciality healthcare group with a presence across Kerala.')}</P>
           <P className="mt-3">{t('Our growth reflects a continuous commitment to medical advancement, specialised healthcare and accessible treatment.')}</P>
         </Reveal>
@@ -178,7 +179,7 @@ function DoctorDiscovery() {
           <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-end">
             <div>
               <Label n="02">{t('Find a doctor')}</Label>
-              <h2 id="find-doctor-h" className="mt-8 max-w-[18ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink">{t('Every Sunrise specialist, in one place.')}</h2>
+              <h2 id="find-doctor-h" className="mt-8 max-w-[18ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">{t('Every Sunrise specialist, in one place.')}</h2>
             </div>
             <P>{t('Search doctors across all six hospitals by name, speciality, treatment, language and location.')}</P>
           </div>
@@ -285,7 +286,7 @@ function Body() {
       <Block id="who" n="03" label="Who we are">
         <div className="grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-24">
           <Reveal>
-            <h2 id="who-h" className="max-w-[16ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink">{t('From a Vision in Kochi to a Growing Healthcare Network')}</h2>
+            <h2 id="who-h" className="max-w-[16ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">{t('From a Vision in Kochi to a Growing Healthcare Network')}</h2>
             <figure className="mt-12 hidden lg:block">
               <img src={about('team-hafeez')} alt={t('Dr. Hafeez Rahman Padiyath and Mrs. Parveen Hafeez, founders of Sunrise')} loading="lazy" className="aspect-[5/4] w-full object-cover object-top" />
             </figure>
@@ -303,7 +304,7 @@ function Body() {
 
       <Block id="pillars" n="04" label="Our two core pillars" tone="mist">
         <Reveal>
-          <h2 id="pillars-h" className="max-w-[20ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink">{t('Built on Surgical Excellence. Connected Through a Strong Healthcare Network.')}</h2>
+          <h2 id="pillars-h" className="max-w-[20ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">{t('Built on Surgical Excellence. Connected Through a Strong Healthcare Network.')}</h2>
           <P className="mt-6">{t('Our identity is shaped by two equally important commitments.')}</P>
         </Reveal>
         <div className="mt-16 grid gap-px bg-ink/15 lg:grid-cols-2">
@@ -334,7 +335,7 @@ function Body() {
       <Block id="expertise" n="05" label="Our medical expertise">
         <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
           <Reveal>
-            <h2 id="expertise-h" className="max-w-[16ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink">{t('Comprehensive Specialities. Connected Medical Capabilities.')}</h2>
+            <h2 id="expertise-h" className="max-w-[16ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">{t('Comprehensive Specialities. Connected Medical Capabilities.')}</h2>
             <P className="mt-8">{t('Our medical network brings together experienced doctors and specialised departments across a broad range of healthcare disciplines.')}</P>
             <P className="mt-4">{t('From preventive consultations and diagnostic services to complex surgical procedures, our teams work across specialities to address diverse patient needs.')}</P>
             <P className="mt-4">{t('Our multidisciplinary approach supports coordinated medical care and access to relevant specialist expertise.')}</P>
@@ -350,7 +351,7 @@ function Body() {
       <Block id="surgical" n="06" label="Surgical innovation and advanced technology" tone="mist">
         <div className="grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-24">
           <Reveal>
-            <h2 id="surgical-h" className="max-w-[16ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink">{t('Pushing the Boundaries of Modern Surgical Care')}</h2>
+            <h2 id="surgical-h" className="max-w-[16ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">{t('Pushing the Boundaries of Modern Surgical Care')}</h2>
             <P className="mt-8">{t('Medical innovation has been an important part of the Sunrise journey.')}</P>
             <P className="mt-4">{t('With a strong focus on minimally invasive techniques, we continue to develop our surgical capabilities through advanced equipment, specialised operating facilities and experienced surgical teams.')}</P>
             <figure className="mt-10"><img src={img('surgery')} alt={t('A surgical team in an operating theatre (illustrative photo)')} loading="lazy" className="aspect-[4/3] w-full object-cover" /></figure>
@@ -373,7 +374,7 @@ function Body() {
 
       <Block id="education" n="07" label="Medical education and surgeon training">
         <Reveal>
-          <h2 id="education-h" className="max-w-[22ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink">{t('Advancing Healthcare Through Knowledge. Empowering Surgeons Through Training.')}</h2>
+          <h2 id="education-h" className="max-w-[22ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">{t('Advancing Healthcare Through Knowledge. Empowering Surgeons Through Training.')}</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-3 md:gap-12">
             <P>{t('At Sunrise, our contribution to healthcare extends beyond our hospitals.')}</P>
             <P>{t('We believe that the future of medicine depends on continuous learning, practical training, professional collaboration and the exchange of medical knowledge.')}</P>
@@ -407,7 +408,7 @@ function Body() {
 
       <Block id="leadership" n="08" label="Our leadership and medical legacy" tone="mist">
         <Reveal>
-          <h2 id="leadership-h" className="max-w-[18ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink">{t('A Vision That Continues to Shape Healthcare')}</h2>
+          <h2 id="leadership-h" className="max-w-[18ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">{t('A Vision That Continues to Shape Healthcare')}</h2>
           <P className="mt-6">{t('The Sunrise journey is closely connected to the vision of its founders and the commitment of its medical professionals.')}</P>
         </Reveal>
         <div className="mt-16 grid gap-12 md:grid-cols-2 lg:gap-20">
@@ -431,7 +432,7 @@ function Body() {
       <Block id="infrastructure" n="09" label="Technology and healthcare infrastructure">
         <div className="grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-24">
           <Reveal>
-            <h2 id="infrastructure-h" className="max-w-[18ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink">{t('Investing in the Infrastructure of Tomorrow’s Healthcare')}</h2>
+            <h2 id="infrastructure-h" className="max-w-[18ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">{t('Investing in the Infrastructure of Tomorrow’s Healthcare')}</h2>
             <P className="mt-8">{t('Building a strong healthcare network requires continuous investment in infrastructure, technology and people.')}</P>
             <P className="mt-4">{t('Sunrise continues to strengthen its hospitals through advanced diagnostic equipment, specialised treatment facilities, modern operating theatres and critical care infrastructure.')}</P>
             <figure className="mt-10"><img src={img('imaging')} alt={t('A CT scanner (illustrative photo)')} loading="lazy" className="aspect-[4/3] w-full object-cover" /></figure>
@@ -447,7 +448,7 @@ function Body() {
 
       <Block id="initiatives" n="10" label="Our healthcare initiatives" tone="mist">
         <Reveal>
-          <h2 id="initiatives-h" className="max-w-[18ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink">{t('Extending Healthcare Beyond Hospital Walls')}</h2>
+          <h2 id="initiatives-h" className="max-w-[18ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">{t('Extending Healthcare Beyond Hospital Walls')}</h2>
           <P className="mt-6">{t('Our vision for healthcare goes beyond conventional hospital services.')}</P>
           <P className="mt-3">{t('Through specialised initiatives and patient-focused programmes, Sunrise continues to explore new ways of making healthcare more accessible, personalised and preventive.')}</P>
         </Reveal>
@@ -468,7 +469,7 @@ function Body() {
 
       <Block id="network" n="11" label="Our six-hospital network">
         <Reveal>
-          <h2 id="network-h" className="max-w-[20ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink">{t('One Group. Six Hospitals. A Shared Commitment to Care.')}</h2>
+          <h2 id="network-h" className="max-w-[20ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">{t('One Group. Six Hospitals. A Shared Commitment to Care.')}</h2>
           <P className="mt-6">{t('From our founding location in Kochi to our growing presence across Kerala, Sunrise has developed a network of hospitals serving diverse communities.')}</P>
           <P className="mt-3">{t('Our six hospital locations are:')}</P>
         </Reveal>
@@ -501,7 +502,7 @@ function Body() {
       <Block id="journey" n="12" label="Our journey and milestones" tone="mist">
         <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
           <Reveal>
-            <h2 id="journey-h" className="max-w-[14ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink">{t('Every Milestone Is Part of a Bigger Vision')}</h2>
+            <h2 id="journey-h" className="max-w-[14ch] text-[clamp(2rem,4.2vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">{t('Every Milestone Is Part of a Bigger Vision')}</h2>
             <P className="mt-8">{t('Since 2005, Sunrise has continued to evolve through medical advancements, infrastructure development, professional collaboration, and the expansion of its healthcare network.')}</P>
             <div className="mt-8"><TextLink to="/about/history">{t('Explore Our Complete Journey')}</TextLink></div>
           </Reveal>
@@ -523,7 +524,7 @@ function Body() {
 
       <Block id="philosophy" n="13" label="Our philosophy">
         <Reveal className="mx-auto max-w-[51.25rem] text-center">
-          <h2 id="philosophy-h" className="text-[clamp(2.4rem,5.6vw,4.6rem)] font-bold leading-[1.1] tracking-[-0.035em] text-ink">{t('Care Beyond Cure')}</h2>
+          <h2 id="philosophy-h" className="text-[clamp(2.4rem,5.6vw,4.6rem)] font-bold leading-[1.1] tracking-[-0.035em] text-peacock">{t('Care Beyond Cure')}</h2>
           <span aria-hidden className="mx-auto mt-10 block h-px w-16 bg-chrome" />
           <div className="mx-auto mt-10 max-w-[60ch] space-y-5 text-[1.1875rem] leading-[1.8] text-muted">
             <p>{t('At Sunrise, we believe that healthcare is about more than treating a medical condition.')}</p>
@@ -536,13 +537,13 @@ function Body() {
 
       <section id="closing" aria-labelledby="closing-h" className="on-dark bg-ink py-24 text-white md:py-36">
         <Reveal className={cn(wrap, 'text-center')}>
-          <p className="mb-8 flex items-center justify-center gap-4 text-[0.75rem] font-bold uppercase tracking-[.22em] text-sun"><span aria-hidden className="tabular-nums text-chrome">14</span><span aria-hidden className="h-px w-10 bg-chrome/60" />{t('Closing')}</p>
+          <p className="mb-8 flex items-center justify-center gap-4 text-[0.75rem] font-bold uppercase tracking-[.22em] text-sun"><span aria-hidden className="tabular-nums text-chrome">14</span><span aria-hidden className="h-px w-10 bg-sand" />{t('Closing')}</p>
           <h2 id="closing-h" className="mx-auto max-w-[18ch] text-[clamp(2.2rem,4.8vw,4rem)] font-bold leading-[1.12] tracking-[-0.03em]">{t('Building the Future of Healthcare, Together.')}</h2>
           <p className="mx-auto mt-8 max-w-[62ch] text-[1.125rem] leading-[1.8] text-white/75">{t('From advancing surgical techniques and strengthening medical education to expanding our hospital network and developing new healthcare initiatives, Sunrise continues to move forward with a clear purpose.')}</p>
           <p className="mx-auto mt-4 max-w-[62ch] text-[1.125rem] leading-[1.8] text-white/75">{t('We remain committed to medical excellence, innovation, professional development, and compassionate care.')}</p>
           <p className="mt-8 font-bold">{t('Sunrise Group of Hospitals – Care Beyond Cure.')}</p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <Link to="/hospitals" className="inline-flex h-14 items-center gap-2 rounded-full bg-sun px-8 font-bold text-ink hover:bg-sun-300">{t('Explore Our Hospitals')} <ArrowRight size={18} weight="bold" aria-hidden /></Link>
+            <Link to="/hospitals" className="inline-flex h-14 items-center gap-2 rounded-full bg-peacock px-8 font-bold text-white hover:bg-peacock-600">{t('Explore Our Hospitals')} <ArrowRight size={18} weight="bold" aria-hidden /></Link>
             <Link to="/contact" className="inline-flex h-14 items-center gap-2 rounded-full px-8 font-bold ring-1 ring-white/40 hover:bg-white/10">{t('Connect With Us')}</Link>
           </div>
         </Reveal>
@@ -555,7 +556,7 @@ function Body() {
 export function LuxuryHome() {
   useDocTitle(t('Home'))
   return (
-    <LuxuryFrame>
+    <LuxuryFrame overlay>
       <Hero />
       <KeyNumbers />
       <DoctorDiscovery />

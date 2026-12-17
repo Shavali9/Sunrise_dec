@@ -12,7 +12,7 @@ Run: `npm run dev` (port 5173) or `npm run build`.
 - `public/images`: only the photos the four pages use.
 
 ## Style rules
-White canvas, hairline rules, ink + teal, gold (`chrome`) only as a thin accent, one yellow (`sun`) button, no gradients/glass. Fonts: Nexa (Adobe kit) and Manjari. Relative imports only (no `@/` alias in Vite).
+White canvas, hairline rules, ink + teal. Teal (`peacock`, #038fa0 from the brand book) is the primary action colour: every main button is `bg-peacock text-white`. Gold (`chrome`) and yellow (`sun`) are small highlights only. No gradients/glass, with two exceptions: the dark scrim behind the white menu over the home hero, and the menu bar itself, which is frosted glass (`bg-white/60 backdrop-blur-xl`) once the page scrolls. Tokens in `index.css` follow the brand book: `peacock` teal #038fa0 (darker `peacock-600` #006b80 for small text and hover), `sun` yellow #ffcb05, `chrome` orange #f5a41f, `sand` warm beige #c2b59b, `mist`/`line` light warm neutrals, `ink` #231f20 (the logo's black, used for text and dark bands). Brand book: `Website Logo Details.pdf` (teal #038fa0, yellow #ffcb05, orange #f5a41f, warm beige #c2b59b, Nexa throughout). Fonts: Nexa (Adobe kit) and Manjari. Relative imports only (no `@/` alias in Vite).
 
 ## Open items (carried over)
 - Links to not-yet-designed pages: doctors, book, treatments, hospitals, health-hub, academy, patient-login, privacy and others; they show the placeholder page.
@@ -45,6 +45,8 @@ White canvas, hairline rules, ink + teal, gold (`chrome`) only as a thin accent,
 - Layout reference: 21st.dev mega-menu navbars (category rail + link list + feature card); skiper-ui Link002 for the "view all" links. Code was not installed from them (the project has its own router and tokens).
 
 ## Home hero
-`src/components/hero-gallery.tsx`: photos drifting on white around the headline (reference: mstage-group.jp). Positions are percentages; keep them clear of the text column. Pause button and reduced-motion support must stay.
-Hero clips live in `public/videos` (Magnific, Seedance 2.0 Mini, 480p, compressed with `avconvert -p Preset640x480`). They are AI-generated: replace with real, consented footage before launch.
-Hero layout now mirrors the reference tile for tile (positions measured from a 2000x1007 screen). The hero text (label, large three-line headline, tagline, two links) is the client's preferred version: keep it, and move tiles rather than the text. The news strip was removed at the client's request.
+`src/components/kochi-hero.tsx` + the `.hero-*` rules at the end of `index.css`: a full-screen photo of Sunrise Kochi at sunrise (reference supplied by the client: sky, then building, then the name KOCHI coming up slowly behind the building). The photo is two layers in `public/images/hero/`: `kochi-sky.webp` (sky with the building painted out) and `kochi-building.webp` (transparent cutout of the building, the left tower and the ground); the name sits between them. Timeline: dark lifts 0.1-2.7s, building rises from 0.9s, KOCHI from 2.1s over ~3s; `prefers-reduced-motion` shows the finished frame.
+- The layers were made from the client's photo with macOS Vision plus hand-drawn polygons for the tower and ground. If the photo is replaced, redo both layers; the sky layer shows a faint building-shaped ghost only during the first seconds.
+- `LuxuryFrame overlay` (used by Home only) makes the header transparent with white type and the white logo over the hero; it turns into the normal white bar after 24px of scroll (`data-tone` on the header, rules in `index.css`).
+- The old headline block (label, three-line headline, "Care Beyond Cure.", two links) now sits in a white band right under the hero (an `h2`; the hero has a screen-reader `h1`). The drifting-photo hero (`hero-gallery.tsx`) was removed; its clips in `public/videos` are unused.
+- The name KOCHI is translated per language (`t('Kochi')`); Malayalam uses Manjari at the same size.

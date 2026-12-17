@@ -18,7 +18,7 @@ export function Label({ n, children }: { n?: string; children: ReactNode }) {
   return (
     <p className="flex items-center gap-4 text-[0.75rem] font-bold uppercase tracking-[.22em] text-peacock-600">
       {n && <span aria-hidden className="tabular-nums text-chrome">{n}</span>}
-      <span aria-hidden className="h-px w-10 bg-chrome/60" />
+      <span aria-hidden className="h-px w-10 bg-sand" />
       {children}
     </p>
   )
@@ -55,7 +55,7 @@ export function TextLink({ to, children }: { to: string; children: ReactNode }) 
 
 function UtilityBar() {
   return (
-    <div className="hidden border-b border-line bg-white text-[0.8125rem] font-bold text-ink lg:block">
+    <div className="utility hidden border-b border-line/60 text-[0.8125rem] font-bold text-ink lg:block">
       <div className={cn(wrap, 'flex h-10 items-center justify-between')}>
         <a href={`tel:${GROUP_TEL}`} className="inline-flex items-center gap-2 text-alert hover:underline"><Siren size={16} weight="bold" aria-hidden /> {t('Emergency 24×7')} · {GROUP_PHONE}</a>
         <div className="flex items-center gap-6">
@@ -69,22 +69,34 @@ function UtilityBar() {
   )
 }
 
-export function Header() {
+/** `overlay`: sits on top of a full-screen hero with white type, and turns into the normal white bar once the page scrolls. */
+export function Header({ overlay }: { overlay?: boolean }) {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    if (!overlay) return
+    const on = () => setScrolled(window.scrollY > 24)
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [overlay])
+  const dark = !!overlay && !scrolled
   // Stable, so re-rendering on a language change does not reset the open menu's focus.
   const close = useCallback(() => setOpen(false), [])
   return (
-    <header className="sticky top-0 z-[70] border-b border-line bg-white/95 backdrop-blur-sm">
+    <header data-tone={dark ? 'dark' : 'light'} className={cn('z-[70] border-b transition-colors duration-300', overlay ? 'fixed inset-x-0 top-0' : 'sticky top-0', dark ? 'border-transparent' : 'border-white/50 shadow-[0_0.5rem_2rem_-1rem_rgba(35,31,32,.25)]')}>
+      {/* The frosted glass is its own layer, not the header's: a backdrop-filter on the header itself would stop the open menu panels (its children) from frosting the page behind them. */}
+      <div aria-hidden className={cn('pointer-events-none absolute inset-0 -z-10 bg-white/60 backdrop-blur-xl backdrop-saturate-150 transition-opacity duration-300', dark && 'opacity-0')} />
       <UtilityBar />
       <div className={cn(wrap, 'header-row flex flex-wrap items-center gap-x-10 xl:h-[4.75rem] xl:flex-nowrap')}>
-        <Link to="/" aria-label={t('Sunrise Group of Hospitals, home')} className="shrink-0 py-4 xl:py-0"><Logo className="h-11" /></Link>
+        <Link to="/" aria-label={t('Sunrise Group of Hospitals, home')} className="shrink-0 py-4 xl:py-0"><Logo variant={dark ? 'white' : 'color'} className={dark ? 'h-14 xl:h-[4.25rem]' : 'h-11'} /></Link>
         <MegaNav className="header-nav order-last hidden w-full border-t border-line md:block xl:order-none xl:w-auto xl:border-0 [@media(max-height:520px)]:!hidden" />
-        <div className="ml-auto flex items-center gap-3 py-3 xl:py-0">
-          <LanguageSwitch className="hidden text-[0.8125rem] font-bold md:flex lg:hidden [@media(max-height:520px)]:!hidden" />
-          <Link to="/book" className="hidden h-12 items-center gap-2 whitespace-nowrap rounded-full bg-sun px-6 font-bold text-ink transition hover:bg-sun-300 sm:inline-flex">
+        <div className="header-tools ml-auto flex items-center gap-3 py-3 xl:py-0">
+          <LanguageSwitch className="lang-tablet hidden text-[0.8125rem] font-bold md:flex lg:hidden [@media(max-height:520px)]:!hidden" />
+          <Link to="/book" className="book-btn hidden h-12 items-center gap-2 whitespace-nowrap rounded-full bg-peacock px-6 font-bold text-white transition hover:bg-peacock-600 sm:inline-flex">
             <CalendarPlus size={18} weight="bold" aria-hidden /> {t('Book Appointment')}
           </Link>
-          <button type="button" onClick={() => setOpen(true)} aria-label={t('Open menu')} aria-haspopup="dialog" className="flex h-12 w-12 items-center justify-center rounded-full hover:bg-mist md:hidden [@media(max-height:520px)]:!flex"><List size={24} weight="bold" /></button>
+          <button type="button" onClick={() => setOpen(true)} aria-label={t('Open menu')} aria-haspopup="dialog" className="menu-btn flex h-12 w-12 items-center justify-center rounded-full hover:bg-mist md:hidden [@media(max-height:520px)]:!flex"><List size={24} weight="bold" /></button>
         </div>
       </div>
       <MobileDrawer open={open} onClose={close} />
@@ -104,18 +116,18 @@ export function ActionDock() {
   const item = 'inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap px-5 text-[0.875rem] font-bold'
   return (
     <>
-      <div role="region" aria-label={t('Quick actions')} className="fixed inset-x-0 bottom-0 z-[60] grid grid-cols-3 border-t border-line bg-white shadow-[0_-0.5rem_1.5rem_-0.75rem_rgba(6,42,51,.18)] lg:hidden">
-        <Link to="/book" className={cn(item, 'bg-sun text-ink')}><CalendarPlus size={18} weight="bold" aria-hidden /> {t('Book')}</Link>
+      <div role="region" aria-label={t('Quick actions')} className="fixed inset-x-0 bottom-0 z-[60] grid grid-cols-3 border-t border-line bg-white shadow-[0_-0.5rem_1.5rem_-0.75rem_rgba(35,31,32,.18)] lg:hidden">
+        <Link to="/book" className={cn(item, 'bg-peacock text-white')}><CalendarPlus size={18} weight="bold" aria-hidden /> {t('Book')}</Link>
         <Link to="/select" className={cn(item, 'text-ink')}><Crown size={18} weight="bold" aria-hidden /> {t('Select')}</Link>
         <a href={`tel:${GROUP_TEL}`} className={cn(item, 'text-ink')}><Phone size={18} weight="bold" aria-hidden /> {t('Call')}</a>
       </div>
 
       <div role="region" aria-label={t('Quick actions')} className="fixed bottom-6 right-6 z-[60] hidden lg:block">
         {min ? (
-          <button onClick={() => setMin(false)} aria-label={t('Show quick actions')} className="flex h-14 w-14 items-center justify-center rounded-full bg-ink text-white shadow-[0_0.75rem_2rem_-0.5rem_rgba(6,42,51,.5)] hover:bg-ink-2"><CalendarPlus size={22} weight="bold" aria-hidden /></button>
+          <button onClick={() => setMin(false)} aria-label={t('Show quick actions')} className="flex h-14 w-14 items-center justify-center rounded-full bg-ink text-white shadow-[0_0.75rem_2rem_-0.5rem_rgba(35,31,32,.5)] hover:bg-ink-2"><CalendarPlus size={22} weight="bold" aria-hidden /></button>
         ) : (
-          <div className="flex items-stretch overflow-hidden rounded-full border border-line bg-white shadow-[0_0.75rem_2rem_-0.625rem_rgba(6,42,51,.35)]">
-            <Link to="/book" className={cn(item, 'bg-sun text-ink hover:bg-sun-300')}><CalendarPlus size={18} weight="bold" aria-hidden /> {t('Book Appointment')}</Link>
+          <div className="flex items-stretch overflow-hidden rounded-full border border-line bg-white shadow-[0_0.75rem_2rem_-0.625rem_rgba(35,31,32,.35)]">
+            <Link to="/book" className={cn(item, 'bg-peacock text-white hover:bg-peacock-600')}><CalendarPlus size={18} weight="bold" aria-hidden /> {t('Book Appointment')}</Link>
             <Link to="/select" className={cn(item, 'border-l border-line text-ink hover:bg-mist')}><Crown size={18} weight="bold" aria-hidden className="text-chrome" /> {t('Sunrise Select')}</Link>
             <a href={`tel:${GROUP_TEL}`} className={cn(item, 'border-l border-line text-ink hover:bg-mist')}><Phone size={18} weight="bold" aria-hidden /> {t('Call')}</a>
             <button onClick={() => setMin(true)} aria-label={t('Minimise quick actions')} className="flex w-11 items-center justify-center border-l border-line text-muted hover:bg-mist hover:text-ink"><CaretDown size={16} weight="bold" aria-hidden /></button>
@@ -147,12 +159,12 @@ export function Select({ id, label, value, onChange, options, disabled, hint, an
 }
 
 /** Shared page frame for every Luxury Corporate page: header, footer and the always-present dock. */
-export function LuxuryFrame({ children }: { children: ReactNode }) {
+export function LuxuryFrame({ children, overlay }: { children: ReactNode; overlay?: boolean }) {
   useEffect(() => { window.scrollTo(0, 0) }, [])
   return (
     <>
       <a href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }} className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-white focus:p-3 focus:font-bold">{t('Skip to content')}</a>
-      <Header />
+      <Header overlay={overlay} />
       <main id="main" tabIndex={-1} className="outline-none">{children}</main>
       <SiteFooter />
       <ActionDock />

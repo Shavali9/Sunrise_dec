@@ -2,18 +2,19 @@
 
 
 @theme {
-  --color-sun: #ffcc00;
-  --color-sun-300: #ffe066;
-  --color-chrome: #f7a600;
-  --color-peacock: #00849d;
+  --color-sun: #ffcb05;
+  --color-sun-300: #ffdc5c;
+  --color-chrome: #f5a41f;
+  --color-sand: #c2b59b;
+  --color-peacock: #038fa0;
   --color-peacock-600: #006b80;
   --color-peacock-100: #d9f0f3;
-  --color-ink: #062a33;
-  --color-ink-2: #0b3a45;
-  --color-night: #141b1f;
-  --color-mist: #f3f7f7;
-  --color-line: #dbe5e7;
-  --color-muted: #51636a;
+  --color-ink: #231f20;
+  --color-ink-2: #3a3536;
+  --color-night: #231f20;
+  --color-mist: #f6f3ed;
+  --color-line: #e4ddcf;
+  --color-muted: #5d5750;
   --color-alert: #c8102e;
 
   --font-display: "nexa", system-ui, sans-serif;
@@ -77,7 +78,7 @@ select {
   background-repeat: no-repeat;
   background-position: right 1rem center;
   background-size: 1rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='none' stroke='%23062A33' stroke-width='28' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M40 96l88 88 88-88'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='none' stroke='%23231f20' stroke-width='28' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M40 96l88 88 88-88'/%3E%3C/svg%3E");
 }
 
 /* The open list, drawn by the page instead of the operating system, so it sits under its field and keeps the site's type size.
@@ -94,7 +95,7 @@ select {
     padding: .25rem 0;
     border: 1px solid var(--color-line);
     background: white;
-    box-shadow: 0 1rem 2rem -.75rem rgba(6, 42, 51, .25);
+    box-shadow: 0 1rem 2rem -.75rem rgba(35, 31, 32, .25);
   }
   select option { min-height: 2.75rem; flex-shrink: 0; padding: .5rem 1rem; white-space: normal; font-size: .9375rem; line-height: 1.35; color: var(--color-ink); }
   select option::checkmark { order: 1; margin-inline-start: auto; color: var(--color-peacock-600); }
@@ -106,3 +107,37 @@ select {
 html[lang="ml"] .header-row { flex-wrap: wrap; height: auto; }
 html[lang="ml"] .header-nav { order: 9999; width: 100%; border-top: 1px solid var(--color-line); }
 html[lang="ml"] .header-nav nav { flex-wrap: wrap; justify-content: flex-start; column-gap: 1.5rem; }
+
+/* ───────────── Home hero: sky, then building, then the name (see components/kochi-hero.tsx) ───────────── */
+.hero-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 100%; }
+.hero-stage { transform-origin: 62% 85%; animation: hero-push 9s cubic-bezier(.16, .84, .3, 1) both; }
+.hero-dawn { animation: hero-dawn 2.6s ease-out .1s both; }
+.hero-building { animation: hero-rise 2.6s cubic-bezier(.16, .84, .3, 1) .9s both; }
+.hero-name {
+  position: absolute; left: 0; right: 0; top: 21%; margin: 0; text-align: center; line-height: 1; text-transform: uppercase;
+  font-family: var(--font-display); font-weight: 700; font-size: 27vw;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .8) 0%, rgba(255, 255, 255, .22) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: hero-name 3.2s cubic-bezier(.16, .84, .3, 1) 2.1s both;
+}
+@media (min-width: 768px) { .hero-name { font-size: 24vw; top: 22%; } }
+@media (min-width: 1536px) { .hero-name { font-size: 23.5vw; } }
+@keyframes hero-push { from { transform: scale(1.1); } to { transform: scale(1); } }
+@keyframes hero-dawn { from { opacity: 1; } to { opacity: 0; } }
+@keyframes hero-rise { 0% { transform: translateY(16%); opacity: 0; } 30% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes hero-name { from { opacity: 0; transform: translateY(9%); filter: blur(16px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage, .hero-dawn, .hero-building, .hero-name { animation: none !important; }
+  .hero-dawn { display: none; }
+}
+
+/* Menu over the hero photo: white type on a transparent bar, until the page is scrolled. */
+header[data-tone="dark"] .utility { background: transparent; border-color: rgba(255, 255, 255, .22); color: #fff; }
+header[data-tone="dark"] .utility :is(a, button) { color: #fff; }
+header[data-tone="dark"] .utility button[aria-pressed="false"] { opacity: .75; }
+header[data-tone="dark"] .header-nav nav > :is(a, button) { color: rgba(255, 255, 255, .94); }
+header[data-tone="dark"] .header-nav nav > :is(a, button):hover { color: #fff; }
+header[data-tone="dark"] .header-tools :is(.menu-btn, .lang-tablet button) { color: #fff; }
+header[data-tone="dark"] .header-nav { border-color: rgba(255, 255, 255, .22); }
+header[data-tone="dark"] .book-btn { background: #fff; color: var(--color-peacock-600); }
+header[data-tone="dark"] .book-btn:hover { background: var(--color-mist); }

@@ -16,7 +16,7 @@ function NotBuilt({ path }: { path: string }) {
     <LuxuryFrame>
       <section className={`${wrap} py-32`} aria-labelledby="nb">
         <Label>In progress</Label>
-        <h1 id="nb" className="mt-8 max-w-[18ch] text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink">This page is not designed yet.</h1>
+        <h1 id="nb" className="mt-8 max-w-[18ch] text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">This page is not designed yet.</h1>
         <P className="mt-6">The page <code className="font-mono text-[0.9375rem]">{path}</code> is part of the site map and will be designed in this direction.</P>
         <div className="mt-8"><TextLink to="/">Back to the home page</TextLink></div>
       </section>

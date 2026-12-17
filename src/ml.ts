@@ -1,5 +1,6 @@
 /** Malayalam text, keyed by the English source. Draft translation: needs review by a native speaker and the clinical team. */
 export const ml: Record<string, string> = {
+  'Sunrise Hospital in Kochi at sunrise': 'സൂര്യോദയ വേളയിൽ കൊച്ചിയിലെ സൺറൈസ് ആശുപത്രി',
   // Header, dock, footer
   'Emergency 24×7': 'അടിയന്തര സേവനം 24×7',
   'Language': 'ഭാഷ',

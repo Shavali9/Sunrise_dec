@@ -24,7 +24,7 @@ function MembershipCard() {
   return (
     <figure aria-hidden className="relative mx-auto w-full max-w-[28.75rem]">
       <div className="absolute -bottom-4 -right-4 h-full w-full border border-chrome/50" />
-      <div className="relative flex aspect-[1.6/1] flex-col justify-between overflow-hidden border border-ink/10 bg-white p-8 shadow-[0_1.5rem_3rem_-1.5rem_rgba(6,42,51,.25)]">
+      <div className="relative flex aspect-[1.6/1] flex-col justify-between overflow-hidden border border-ink/10 bg-white p-8 shadow-[0_1.5rem_3rem_-1.5rem_rgba(35,31,32,.25)]">
         <Mark className="absolute -right-1 top-1/2 h-[170%] -translate-y-1/2 opacity-[.12]" />
         <div className="relative flex items-start justify-between">
           <p className="text-[0.75rem] font-bold uppercase tracking-[.26em] text-chrome">Membership</p>
@@ -101,7 +101,7 @@ function JoinForm() {
       </fieldset>
       <div className="mt-8"><Consent id={`${uid}c`} checked={consent} onChange={setConsent} error={err.consent}>I agree that Sunrise may use my name and contact details to get in touch about Sunrise Select, as described in the <Link to="/privacy" className="font-bold text-peacock-600 underline">privacy notice</Link>. (DPDP consent)</Consent></div>
       <div className="mt-8 flex flex-wrap items-center gap-6">
-        <button className="inline-flex h-14 items-center gap-2 rounded-full bg-sun px-8 font-bold text-ink transition hover:bg-sun-300">Request membership <ArrowRight size={18} weight="bold" aria-hidden /></button>
+        <button className="inline-flex h-14 items-center gap-2 rounded-full bg-peacock px-8 font-bold text-white transition hover:bg-peacock-600">Request membership <ArrowRight size={18} weight="bold" aria-hidden /></button>
         <p className="text-[0.875rem] text-muted">Or call <a href={`tel:${GROUP_TEL}`} className="font-bold text-ink underline">{GROUP_PHONE}</a></p>
       </div>
     </form>
@@ -117,11 +117,11 @@ export function LuxurySelect() {
           <div>
             <Reveal><Label>Healthcare initiative</Label></Reveal>
             <Reveal delay={0.08}>
-              <h1 id="sel-h" className="mt-8 text-[clamp(2.6rem,5.4vw,4.6rem)] font-bold leading-[1.05] tracking-[-0.035em] text-ink">Sunrise Select</h1>
+              <h1 id="sel-h" className="mt-8 text-[clamp(2.6rem,5.4vw,4.6rem)] font-bold leading-[1.05] tracking-[-0.035em] text-peacock">Sunrise Select</h1>
               <p className="mt-6 max-w-[34ch] text-[clamp(1.2rem,1.8vw,1.5rem)] font-bold leading-snug text-ink">An exclusive healthcare membership for individuals and families.</p>
               <P className="mt-6">Sunrise Select is an exclusive healthcare membership initiative designed to make selected healthcare services and benefits more accessible to individuals and families.</P>
               <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
-                <a href="#join" className="inline-flex h-14 items-center gap-2 rounded-full bg-sun px-8 font-bold text-ink transition hover:bg-sun-300">Join Sunrise Select <ArrowRight size={18} weight="bold" aria-hidden /></a>
+                <a href="#join" className="inline-flex h-14 items-center gap-2 rounded-full bg-peacock px-8 font-bold text-white transition hover:bg-peacock-600">Join Sunrise Select <ArrowRight size={18} weight="bold" aria-hidden /></a>
                 <TextLink to="/about/initiatives">All initiatives</TextLink>
               </div>
             </Reveal>
@@ -132,7 +132,7 @@ export function LuxurySelect() {
 
       <section aria-labelledby="sel-about" className={cn(section, 'bg-mist')}>
         <div className={cn(wrap, 'grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24')}>
-          <Reveal><Label n="01">About the membership</Label><h2 id="sel-about" className="mt-8 max-w-[14ch] text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink">Healthcare that is easier to reach.</h2></Reveal>
+          <Reveal><Label n="01">About the membership</Label><h2 id="sel-about" className="mt-8 max-w-[14ch] text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">Healthcare that is easier to reach.</h2></Reveal>
           <Reveal delay={0.08} className="space-y-6">
             <P>Through membership benefits, we aim to encourage greater engagement with healthcare and make access to eligible services more convenient.</P>
             <P>Sunrise Select is part of our wider commitment to healthcare that extends beyond hospital walls, alongside Sunrise Haven, corporate wellness and preventive healthcare.</P>
@@ -142,7 +142,7 @@ export function LuxurySelect() {
 
       <section aria-labelledby="sel-ben" className={cn(section, 'bg-white')}>
         <div className={wrap}>
-          <Reveal><Label n="02">Membership details</Label><h2 id="sel-ben" className="mt-8 max-w-[18ch] text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink">Benefits, eligibility and fees</h2></Reveal>
+          <Reveal><Label n="02">Membership details</Label><h2 id="sel-ben" className="mt-8 max-w-[18ch] text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">Benefits, eligibility and fees</h2></Reveal>
           <ul className="mt-14 grid gap-px bg-ink/15 md:grid-cols-3">
             {['Membership benefits', 'Who can join', 'Plans and fees'].map((t, i) => (
               <li key={t} className="bg-white">
@@ -160,7 +160,7 @@ export function LuxurySelect() {
 
       <section aria-labelledby="sel-how" className={cn(section, 'bg-mist')}>
         <div className={wrap}>
-          <Reveal><Label n="03">How to join</Label><h2 id="sel-how" className="mt-8 max-w-[18ch] text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink">Three simple steps.</h2></Reveal>
+          <Reveal><Label n="03">How to join</Label><h2 id="sel-how" className="mt-8 max-w-[18ch] text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">Three simple steps.</h2></Reveal>
           <ol className="mt-14 grid gap-12 md:grid-cols-3 md:gap-10">
             {[['Register your interest', 'Fill in the short form below, or call us.'], ['Speak to our team', 'A Sunrise Select coordinator explains membership and answers questions.'], ['Confirm membership', 'Complete enrolment and receive your membership details.']].map(([t, d], i) => (
               <li key={t}><Reveal delay={i * 0.08}><span className="text-[2.6rem] font-bold leading-none tracking-[-0.03em] text-chrome">{i + 1}</span><h3 className="mt-4 text-[1.25rem] font-bold text-ink">{t}</h3><p className="mt-2 max-w-[34ch] text-[1rem] leading-[1.75] text-muted">{d}</p></Reveal></li>
@@ -171,7 +171,7 @@ export function LuxurySelect() {
 
       <section id="join" aria-labelledby="sel-join" className={cn(section, 'scroll-mt-24 bg-white')}>
         <div className={cn(wrap, 'grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24')}>
-          <Reveal><Label n="04">Join</Label><h2 id="sel-join" className="mt-8 max-w-[12ch] text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ink">Request membership</h2><P className="mt-6">Leave your details and our team will get in touch. There is no obligation to join.</P></Reveal>
+          <Reveal><Label n="04">Join</Label><h2 id="sel-join" className="mt-8 max-w-[12ch] text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.03em] text-peacock">Request membership</h2><P className="mt-6">Leave your details and our team will get in touch. There is no obligation to join.</P></Reveal>
           <Reveal delay={0.08}><JoinForm /></Reveal>
         </div>
       </section>
@@ -276,7 +276,7 @@ function FeedbackForm() {
         </Field>
       </div>
       <div className="mt-8"><Consent id={`${uid}c`} checked={consent} onChange={setConsent} error={err.consent}>I agree that Sunrise may use my name and contact details to look into this and reply to me, as described in the <Link to="/privacy" className="font-bold text-peacock-600 underline">privacy notice</Link>. (DPDP consent)</Consent></div>
-      <div className="mt-8"><button className="inline-flex h-14 items-center gap-2 rounded-full bg-sun px-8 font-bold text-ink transition hover:bg-sun-300">{v.kind === 'Complaint' ? 'Submit grievance' : v.kind === 'Query' ? 'Send query' : 'Send feedback'} <ArrowRight size={18} weight="bold" aria-hidden /></button></div>
+      <div className="mt-8"><button className="inline-flex h-14 items-center gap-2 rounded-full bg-peacock px-8 font-bold text-white transition hover:bg-peacock-600">{v.kind === 'Complaint' ? 'Submit grievance' : v.kind === 'Query' ? 'Send query' : 'Send feedback'} <ArrowRight size={18} weight="bold" aria-hidden /></button></div>
     </form>
   )
 }
@@ -289,7 +289,7 @@ export function LuxuryFeedback() {
         <div className={cn(wrap, 'pb-14 pt-16 md:pt-24')}>
           <Reveal><Label>Patient relations</Label></Reveal>
           <Reveal delay={0.08}>
-            <h1 id="fb-h" className="mt-8 max-w-[18ch] text-[clamp(2.4rem,5vw,4.2rem)] font-bold leading-[1.08] tracking-[-0.035em] text-ink">Feedback and grievance redressal</h1>
+            <h1 id="fb-h" className="mt-8 max-w-[18ch] text-[clamp(2.4rem,5vw,4.2rem)] font-bold leading-[1.08] tracking-[-0.035em] text-peacock">Feedback and grievance redressal</h1>
             <P className="mt-6">Tell us what went well and what did not. We respond to every grievance. Your message goes to the Operations team of the hospital you choose.</P>
           </Reveal>
           <Reveal delay={0.12}>

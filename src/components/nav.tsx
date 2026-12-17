@@ -117,9 +117,9 @@ function HospPanel({ close }: { close: () => void }) {
   return (
     <div className="grid gap-8 xl:grid-cols-[16rem_1fr] xl:gap-12">
       <PanelHead label="Hospitals" title="Six hospitals across Kerala" text="Book a visit, call, or get directions to the hospital nearest you." />
-      <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-px border border-line bg-line/70 sm:grid-cols-2 lg:grid-cols-3">
         {hospitals.map((h) => (
-          <li key={h.id} className="bg-white p-5">
+          <li key={h.id} className="bg-white/40 p-5">
             <p className="flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-[.16em] text-chrome"><MapPin size={13} weight="bold" aria-hidden /> {t(h.district.split(',').pop()!.trim())}</p>
             <p className="mt-2 text-[1.0625rem] font-bold text-ink">{`${t('Sunrise')} ${t(h.town)}`}</p>
             <p className="mt-1 text-[0.8125rem] text-muted">{t(h.note)}</p>
@@ -154,7 +154,7 @@ function AboutPanel({ close }: { close: () => void }) {
           </ul>
         </div>
       ))}
-      <Link to="/select" onClick={close} className="group relative hidden flex-col justify-end overflow-hidden border border-line bg-mist p-6 xl:flex">
+      <Link to="/select" onClick={close} className="group relative hidden flex-col justify-end overflow-hidden border border-line bg-white/50 p-6 xl:flex">
         <Crown size={26} aria-hidden className="text-chrome" />
         <p className="mt-4 text-[1.25rem] font-bold leading-tight text-ink">{t('Sunrise Select')}</p>
         <p className="mt-2 text-[0.875rem] leading-relaxed text-muted">{t('Membership for priority access and personal coordination.')}</p>
@@ -219,7 +219,7 @@ export function MegaNav({ className }: { className?: string }) {
         {Panel && active && (
           <motion.div key={active} id={`${uid}-${active}`} role="region" aria-label={t(topNav.find((x) => x.id === active)?.label ?? '')}
             initial={reduce ? false : { opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }} transition={{ duration: 0.18, ease: 'easeOut' }}
-            className="absolute inset-x-0 top-full z-40 before:absolute before:inset-x-0 before:-top-8 before:h-8 before:content-[''] border-b border-line bg-white shadow-[0_1.5rem_2.5rem_-1.5rem_rgba(6,42,51,.25)]">
+            className="absolute inset-x-0 top-full z-40 before:absolute before:inset-x-0 before:-top-8 before:h-8 before:content-[''] border-b border-white/60 bg-white/70 backdrop-blur-xl backdrop-saturate-150 shadow-[0_1.5rem_2.5rem_-1.5rem_rgba(35,31,32,.25)]">
             <div className="mx-auto max-h-[calc(100dvh-13rem)] w-full max-w-[80rem] overflow-y-auto px-6 py-8 md:px-10 md:py-10"><Panel close={close} /></div>
           </motion.div>
         )}
@@ -270,7 +270,7 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
 
   // Portal to <body>: the header uses backdrop-blur, which would otherwise trap a fixed child inside the header's own box.
   return createPortal(
-    <div ref={ref} role="dialog" aria-modal="true" aria-label={t('Menu')} className="fixed inset-0 z-[80] flex h-dvh flex-col bg-white text-ink">
+    <div ref={ref} role="dialog" aria-modal="true" aria-label={t('Menu')} className="fixed inset-0 z-[80] flex h-dvh flex-col bg-white/80 text-ink backdrop-blur-2xl backdrop-saturate-150">
       <div className="flex shrink-0 items-center justify-between border-b border-line px-5 py-3">
         <Link to="/" onClick={onClose} aria-label={t('Sunrise Group of Hospitals, home')}><Logo className="h-10" /></Link>
         <button data-first type="button" onClick={onClose} aria-label={t('Close menu')} className="flex h-12 w-12 items-center justify-center rounded-full ring-1 ring-ink/20"><X size={22} weight="bold" /></button>
@@ -328,8 +328,8 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
         </nav>
       </div>
 
-      <div className="grid shrink-0 gap-3 border-t border-line bg-white px-5 py-4">
-        <Link to="/book" onClick={onClose} className="flex h-14 items-center justify-center gap-2 rounded-full bg-sun font-bold text-ink"><CalendarPlus size={20} weight="bold" aria-hidden /> {t('Book appointment')}</Link>
+      <div className="grid shrink-0 gap-3 border-t border-line bg-white/60 px-5 py-4">
+        <Link to="/book" onClick={onClose} className="flex h-14 items-center justify-center gap-2 rounded-full bg-peacock font-bold text-white"><CalendarPlus size={20} weight="bold" aria-hidden /> {t('Book appointment')}</Link>
         <a href={`tel:${GROUP_TEL}`} className="flex h-14 items-center justify-center gap-2 rounded-full font-bold ring-1 ring-ink/30"><Phone size={20} weight="bold" aria-hidden /> {GROUP_PHONE}</a>
       </div>
     </div>,
