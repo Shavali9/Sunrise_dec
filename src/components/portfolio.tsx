@@ -114,6 +114,12 @@ export function Network() {
             <figcaption className="absolute bottom-0 left-0 text-[0.75rem] text-white/60">{t('Illustrative map of Kerala')}</figcaption>
           </figure>
           <div aria-live="polite" className="self-center">
+            {/* Kochi: the two layers of the Version 2 hero (sky, then building), stacked. */}
+            {h.id === 'kochi' && (
+              <div className="relative mb-5 aspect-[16/10] w-full overflow-hidden">
+                {['kochi-sky', 'kochi-building'].map((f) => <img key={f} src={`${import.meta.env.BASE_URL}images/hero/${f}.webp`} alt={f === 'kochi-building' ? t('Sunrise Hospital in Kochi at sunrise') : ''} className="absolute inset-0 h-full w-full object-cover object-[62%_100%]" />)}
+              </div>
+            )}
             {pictures[h.id] && <img src={about(pictures[h.id])} alt={`Sunrise ${t(h.town)}`} className="mb-5 aspect-[16/10] w-full object-cover" />}
             <p className="text-[1.6rem] font-bold">Sunrise {t(h.town)}</p>
             <p className="mt-1 text-white/70">{h.district}</p>

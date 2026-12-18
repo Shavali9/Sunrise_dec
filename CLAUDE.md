@@ -46,6 +46,8 @@ White canvas, hairline rules, ink + teal. Teal (`peacock`, #038fa0 from the bran
 
 ## Home hero
 
+**Version 4** (`#/v4`, `src/pages/HomeV4.tsx`): hero only, on brand teal, with Dr. Hafeez's name filling the background behind his portrait (SVG text stretched to the width) and small supporting text, with a rising sun built from `logo-ray.svg` behind the portrait. No three.js here.
+
 **Version 3** (`#/v3`, `src/pages/HomeV3.tsx`): the hospital group's portfolio (client's mock-up for the opening, landonorris.com for the portfolio feel). Order: 3D dawn hero on brand teal (the header is solid teal too: `LuxuryFrame teal`) with Dr. Hafeez (the petals are the client's logo ray, `src/assets/logo-ray.svg`), specialities ticker, scroll-lit statement, photo archive, 3D hospital map (`components/portfolio.tsx`), Dr. Hafeez's full profile, appointment form, care cards, finder. three.js scenes live in `components/three/` and go through `use-three.ts` (pauses off screen, one still frame for reduced motion, blank without WebGL). The map outline is approximate. Photos: `public/images/v3/` (client's Drive) and `about/tl-*`; the captions need the client's confirmation. Hero figures are the current site's, not the mock-up's; headline and figures need NMC sign-off. `VersionSwitch` moves between the three.
 
 **Two versions.** `#/` and `#/v2` show Version 2 (cinematic Kochi hero, overlay header). `#/v1` shows Version 1, the earlier hero of photographs and silent clips on a white canvas (`src/components/hero-gallery.tsx`, clips in `public/videos`). Both share the rest of the page; `LuxuryHome({ version })` in `src/pages/Home.tsx` picks the hero.
