@@ -106,6 +106,13 @@ export function Network() {
                 <button type="button" onClick={() => setActive(x.id)} onPointerEnter={() => setActive(x.id)} aria-pressed={x.id === active} className={cn('flex min-h-14 w-full items-center justify-between text-left text-[1.25rem] font-bold uppercase', x.id === active ? 'text-sun' : 'text-white/70 hover:text-white')}>
                   {t(x.town)}<span aria-hidden className={cn('h-2.5 w-2.5 rounded-full', x.id === active ? 'bg-sun' : 'bg-white/25')} />
                 </button>
+                {/* Phone and tablet: the details sit below the map, so booking is offered right here too. */}
+                {x.id === active && (
+                  <div className="flex flex-wrap gap-3 pb-4 lg:hidden">
+                    <Link to={`/book?hospital=${x.town}`} className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-sun px-6 font-bold text-ink">{t('Book an appointment')}</Link>
+                    {x.tel && <a href={`tel:${x.tel}`} className="inline-flex h-12 items-center rounded-full border border-white/40 px-6 font-bold">{t('Call')}</a>}
+                  </div>
+                )}
               </li>
             ))}
           </ul>
