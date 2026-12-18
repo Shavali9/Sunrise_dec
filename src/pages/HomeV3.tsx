@@ -1,5 +1,5 @@
 import { Ambulance, CaretDown, Stethoscope, UserFocus, type Icon } from '@phosphor-icons/react'
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { Archive, Network, Specialities, Statement } from '../components/portfolio'
 import { DawnScene } from '../components/three/dawn-scene'
 import { VersionSwitch } from '../components/version-switch'
@@ -30,10 +30,9 @@ const stats = [
 ]
 
 function HeroDoctor() {
-  const portrait = useRef<HTMLImageElement>(null)
   return (
     <section aria-labelledby="v3-h" className="relative isolate overflow-hidden bg-peacock text-white">
-      <DawnScene anchor={portrait} className="absolute inset-0 -z-10 h-full w-full" />
+      <DawnScene className="absolute inset-0 -z-10 h-full w-full" />
       <div className={cn(wrap, 'grid items-end gap-x-6 lg:min-h-[calc(100svh-12rem)] xl:min-h-[calc(100svh-8rem)] lg:grid-cols-[1fr_auto_1fr]')}>
         <div className="self-center pt-12 lg:py-8">
           <h1 id="v3-h" className="max-w-[13em] text-[clamp(1.9rem,3.1vw,2.9rem)] font-bold uppercase leading-[1.1] tracking-[-0.02em] text-white">
@@ -44,7 +43,7 @@ function HeroDoctor() {
           </Link>
         </div>
         <figure className="relative mx-auto mt-24 self-end lg:mt-0">
-          <img ref={portrait} src={v3('hafeez-hero.webp')} alt={t('Dr. Hafeez Rahman Padiyath, founder of Sunrise')} width={1102} height={1800} fetchPriority="high" className="block h-[27rem] w-auto [filter:drop-shadow(0_1.5rem_2rem_rgba(35,31,32,.25))] sm:h-[32rem] lg:h-[min(44rem,calc(100svh-13rem))] lg:min-h-[30rem] xl:h-[min(44rem,calc(100svh-9rem))]" />
+          <img src={v3('hafeez-hero.webp')} alt={t('Dr. Hafeez Rahman Padiyath, founder of Sunrise')} width={1102} height={1800} fetchPriority="high" className="block h-[27rem] w-auto [filter:drop-shadow(0_1.5rem_2rem_rgba(35,31,32,.25))] sm:h-[32rem] lg:h-[min(44rem,calc(100svh-13rem))] lg:min-h-[30rem] xl:h-[min(44rem,calc(100svh-9rem))]" />
           <figcaption className="absolute inset-x-0 bottom-4 mx-auto w-max max-w-[92vw] rounded-2xl bg-sun px-7 py-3.5 text-center text-ink shadow-[0_1rem_2.5rem_-0.75rem_rgba(35,31,32,.55)] lg:bottom-24">
             <span className="block text-[clamp(1.15rem,1.9vw,1.7rem)] font-bold leading-tight">{t('Dr. Hafeez Rahman Padiyath')}</span>
             <span className="mt-1 block text-[0.75rem] font-bold uppercase tracking-[.18em]">{t('Founding Chairman')}</span>
