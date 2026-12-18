@@ -70,7 +70,7 @@ function UtilityBar() {
 }
 
 /** `overlay`: sits on top of a full-screen hero with white type, and turns into the normal white bar once the page scrolls. */
-export function Header({ overlay }: { overlay?: boolean }) {
+export function Header({ overlay, teal }: { overlay?: boolean; teal?: boolean }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
@@ -80,11 +80,12 @@ export function Header({ overlay }: { overlay?: boolean }) {
     window.addEventListener('scroll', on, { passive: true })
     return () => window.removeEventListener('scroll', on)
   }, [overlay])
-  const dark = !!overlay && !scrolled
+  // `teal` keeps a solid brand-teal bar, with the same white type, at every scroll position.
+  const dark = !!teal || (!!overlay && !scrolled)
   // Stable, so re-rendering on a language change does not reset the open menu's focus.
   const close = useCallback(() => setOpen(false), [])
   return (
-    <header data-tone={dark ? 'dark' : 'light'} className={cn('z-[70] border-b transition-colors duration-300', overlay ? 'fixed inset-x-0 top-0' : 'sticky top-0', dark ? 'border-transparent' : 'border-white/50 shadow-[0_0.5rem_2rem_-1rem_rgba(35,31,32,.25)]')}>
+    <header data-tone={dark ? 'dark' : 'light'} className={cn('z-[70] border-b transition-colors duration-300', overlay ? 'fixed inset-x-0 top-0' : 'sticky top-0', teal && 'bg-peacock', dark ? (teal ? 'border-white/20' : 'border-transparent') : 'border-white/50 shadow-[0_0.5rem_2rem_-1rem_rgba(35,31,32,.25)]')}>
       {/* The frosted glass is its own layer, not the header's: a backdrop-filter on the header itself would stop the open menu panels (its children) from frosting the page behind them. */}
       <div aria-hidden className={cn('pointer-events-none absolute inset-0 -z-10 bg-white/60 backdrop-blur-xl backdrop-saturate-150 transition-opacity duration-300', dark && 'opacity-0')} />
       <UtilityBar />
@@ -159,12 +160,12 @@ export function Select({ id, label, value, onChange, options, disabled, hint, an
 }
 
 /** Shared page frame for every Luxury Corporate page: header, footer and the always-present dock. */
-export function LuxuryFrame({ children, overlay }: { children: ReactNode; overlay?: boolean }) {
+export function LuxuryFrame({ children, overlay, teal }: { children: ReactNode; overlay?: boolean; teal?: boolean }) {
   useEffect(() => { window.scrollTo(0, 0) }, [])
   return (
     <>
       <a href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }} className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-white focus:p-3 focus:font-bold">{t('Skip to content')}</a>
-      <Header overlay={overlay} />
+      <Header overlay={overlay} teal={teal} />
       <main id="main" tabIndex={-1} className="outline-none">{children}</main>
       <SiteFooter />
       <ActionDock />

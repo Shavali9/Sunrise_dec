@@ -1,6 +1,7 @@
 import { LuxuryBook } from './pages/Book'
 import { LuxuryDoctorProfile, LuxuryDoctors } from './pages/Doctors'
 import { LuxuryHome } from './pages/Home'
+import { LuxuryHomeV3 } from './pages/HomeV3'
 import { LuxuryMIS } from './pages/MIS'
 import { LuxuryPharmacy } from './pages/Pharmacy'
 import { LuxuryFeedback, LuxurySelect } from './pages/SelectFeedback'
@@ -36,6 +37,7 @@ export default function App() {
     case '/select': return <LuxurySelect />
     case '/feedback': return <LuxuryFeedback />
     case '/v1': return <LuxuryHome version={1} />
+    case '/v3': return <LuxuryHomeV3 />
     case '/v2':
     case '/': return <LuxuryHome version={2} />
     default: return <NotBuilt path={path} />
