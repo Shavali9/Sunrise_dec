@@ -446,8 +446,4 @@ export const ml: Record<string, string> = {
   'Honouring surgical work': 'ശസ്ത്രക്രിയാ മികവിന് ആദരം',
   'Six hospitals, one standard': 'ആറ് ആശുപത്രികൾ, ഒരേ നിലവാരം',
   'Illustrative map of Kerala': 'കേരളത്തിന്റെ ഏകദേശ ഭൂപടം',
-  'Dr. Hafeez Rahman': 'ഡോ. ഹഫീസ് റഹ്മാൻ',
-  'Padiyath': 'പടിയത്ത്',
-  'Dr. Hafeez': 'ഡോ. ഹഫീസ്',
-  'Rahman': 'റഹ്മാൻ',
 }
