@@ -141,3 +141,12 @@ header[data-tone="dark"] .header-tools :is(.menu-btn, .lang-tablet button) { col
 header[data-tone="dark"] .header-nav { border-color: rgba(255, 255, 255, .22); }
 header[data-tone="dark"] .book-btn { background: #fff; color: var(--color-peacock-600); }
 header[data-tone="dark"] .book-btn:hover { background: var(--color-mist); }
+
+/* Version 3: specialities ticker. The list is printed twice, so half its width is one full loop. */
+.v3-ticker { animation: v3-ticker 45s linear infinite; }
+@keyframes v3-ticker { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .v3-ticker { animation: none; flex-wrap: wrap; width: auto; justify-content: center; } .v3-ticker > [aria-hidden="true"] { display: none; } }
+
+/* Version 4: the sun rises into place behind the portrait. */
+.v4-sun { animation: hero-rise 2.4s cubic-bezier(.16, .84, .3, 1) .3s both; }
+@media (prefers-reduced-motion: reduce) { .v4-sun { animation: none; } }

@@ -7,6 +7,7 @@ import { Link } from '../router'
 import { Reveal } from '../components/ui/reveal'
 import { KochiHero } from '../components/kochi-hero'
 import { HeroGallery } from '../components/hero-gallery'
+import { VersionSwitch } from '../components/version-switch'
 import { Label, LuxuryFrame, P, Select, TextLink, section, wrap } from '../components/luxury'
 import { useDocTitle } from '../components/chrome'
 import { allDoctors, departments, GROUP_TEL, img, treatments } from '../content'
@@ -601,26 +602,6 @@ function Body() {
   )
 }
 
-
-/** Review aid: flips between the two hero versions. Bottom left, clear of the floating Book bar on the right. */
-function VersionSwitch({ version }: { version: 1 | 2 }) {
-  const item = (v: 1 | 2, to: string) => (
-    <Link
-      to={to}
-      aria-current={version === v ? 'page' : undefined}
-      onClick={() => window.scrollTo({ top: 0 })}
-      className={cn('px-4 py-2 text-[0.8125rem] font-bold transition-colors', version === v ? 'bg-peacock text-white' : 'text-ink hover:bg-mist')}
-    >
-      {t('Version')} {v}
-    </Link>
-  )
-  return (
-    <div role="group" aria-label={t('Hero version')} className="fixed bottom-20 left-4 z-[60] flex divide-x divide-line overflow-hidden rounded-full border border-line bg-white shadow-[0_10px_30px_-12px_rgba(35,31,32,0.35)] md:bottom-6 md:left-6">
-      {item(1, '/v1')}
-      {item(2, '/v2')}
-    </div>
-  )
-}
 
 export function LuxuryHome({ version = 2 }: { version?: 1 | 2 }) {
   useDocTitle(t('Home'))
