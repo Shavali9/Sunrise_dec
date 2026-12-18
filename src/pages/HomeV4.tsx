@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState } from 'react'
 import ray from '../assets/logo-ray.svg'
 import { useDocTitle } from '../components/chrome'
 import { LuxuryFrame, wrap } from '../components/luxury'
@@ -15,13 +16,31 @@ const stats = [
   ['6', 'Hospitals across Kerala'],
 ]
 
-/** Each line is stretched to the full width, so a shorter line stands taller. `size` and `y` are in a 1000-wide box. */
-function GiantName({ lines, height, className }: { lines: { text: string; size: number; y: number }[]; height: number; className?: string }) {
+/**
+ * One line of the name, set in Nexa Bold at its true proportions (never stretched: it is the brand typeface).
+ * The line is measured and the viewBox takes its width, so it fills the column by growing as a whole.
+ */
+function NameLine({ text }: { text: string }) {
+  const ref = useRef<SVGTextElement>(null)
+  const [width, setWidth] = useState(600)
+  const ml = useLang() === 'ml'
+  useLayoutEffect(() => {
+    const fit = () => setWidth(ref.current?.getComputedTextLength() || 600)
+    fit()
+    document.fonts.ready.then(fit)
+    document.fonts.addEventListener('loadingdone', fit)
+    return () => document.fonts.removeEventListener('loadingdone', fit)
+  }, [text, ml])
+  // Font size 100 with the baseline at 100: cut close around the capitals; Malayalam needs room above and below.
   return (
-    <svg aria-hidden viewBox={`0 0 1000 ${height}`} className={cn('w-full select-none fill-white font-bold uppercase', className)}>
-      {lines.map((l) => <text key={l.text} x="0" y={l.y} fontSize={l.size} textLength="1000" lengthAdjust="spacingAndGlyphs">{t(l.text)}</text>)}
+    <svg aria-hidden viewBox={ml ? `0 0 ${width} 135` : `0 25 ${width} 77`} className="block w-full select-none overflow-visible fill-white font-bold uppercase">
+      <text ref={ref} x="0" y="100" fontSize="100">{text}</text>
     </svg>
   )
+}
+
+function GiantName({ lines, className }: { lines: string[]; className?: string }) {
+  return <div className={cn('grid gap-3 lg:gap-4', className)}>{lines.map((l) => <NameLine key={l} text={t(l)} />)}</div>
 }
 
 /** A sun coming up behind him: horizon rings, a yellow disc and a half circle of the logo's own ray. */
@@ -48,8 +67,8 @@ export function LuxuryHomeV4() {
       <section aria-labelledby="v4-h" className="relative isolate flex flex-col overflow-hidden bg-peacock text-white lg:h-[calc(100svh-12rem)] lg:min-h-[36rem] xl:h-[calc(100svh-8rem)]">
         <h1 id="v4-h" className="sr-only">{t('Dr. Hafeez Rahman Padiyath')}</h1>
         <div className={cn(wrap, 'pt-6 lg:pt-5')}>
-          <GiantName className="hidden lg:block" height={300} lines={[{ text: 'Dr. Hafeez Rahman', size: 104, y: 88 }, { text: 'Padiyath', size: 236, y: 288 }]} />
-          <GiantName className="lg:hidden" height={640} lines={[{ text: 'Dr. Hafeez', size: 190, y: 160 }, { text: 'Rahman', size: 250, y: 390 }, { text: 'Padiyath', size: 215, y: 610 }]} />
+          <GiantName className="hidden lg:grid" lines={['Dr. Hafeez Rahman', 'Padiyath']} />
+          <GiantName className="lg:hidden" lines={['Dr. Hafeez', 'Rahman', 'Padiyath']} />
         </div>
 
         {/* The sun sits behind the name; the portrait stands in front of both. */}
